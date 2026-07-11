@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kế hoạch Bài dạy – GDCD Toàn Cầu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .lesson-header { background:linear-gradient(135deg,rgba(251,191,36,0.1),rgba(0,212,184,0.06)); border:1px solid rgba(251,191,36,0.25); border-radius:var(--radius-lg); padding:1.25rem 1.5rem; margin-bottom:2rem; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; }
+    .lesson-meta { display:flex; flex-wrap:wrap; gap:0.75rem; font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem; }
+    .lesson-meta span { display:flex; align-items:center; gap:4px; }
+    .activity-step { display:flex; gap:1rem; margin-bottom:1.25rem; }
+    .step-num { width:36px; height:36px; border-radius:50%; background:rgba(0,212,184,0.15); color:var(--teal); font-weight:900; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; }
+    .step-content { flex:1; }
+    .step-name { font-weight:700; font-size:0.9rem; margin-bottom:0.25rem; display:flex; align-items:center; gap:8px; }
+    .step-desc { font-size:0.85rem; color:var(--text-secondary); line-height:1.6; }
+    .gced-badge { display:inline-flex; align-items:center; gap:4px; padding:0.2rem 0.65rem; border-radius:var(--radius-full); font-size:0.7rem; font-weight:700; background:rgba(124,58,237,0.12); color:var(--purple-light); border:1px solid rgba(124,58,237,0.25); }
+    @media print {
+      .navbar, .btn, .tab-nav, footer, canvas { display:none !important; }
+      .page-wrapper { padding-top:0 !important; }
+      .tab-content { display:block !important; page-break-inside:avoid; }
+      body { background:white !important; color:black !important; }
+      .card, .lesson-header { border:1px solid #ddd !important; }
+      h1, h2, h3, h4 { color:black !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <nav class="navbar">
+    <a href="../index.html" class="nav-brand"><div class="brand-icon">🌏</div><span>GDCD Toàn Cầu</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="intro.html">Giới thiệu</a></li>
+      <li><a href="cultures.html">Bản đồ văn hóa</a></li>
+      <li><a href="activities.html">Hoạt động AI</a></li>
+      <li><a href="assessment.html">Kiểm tra</a></li>
+      <li><a href="study-guide.html">Ôn tập</a></li>
+      <li><a href="discussion.html">Thảo luận</a></li>
+    </ul>
+    <button class="nav-role-badge student" id="role-badge" onclick="showRoleModal()">👤 Tôi</button>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span><span>Kế hoạch bài dạy</span></div>
+      <div class="tag gold mb-2">📋 Giáo án</div>
+      <h1>Kế hoạch <span class="gradient-text">Bài dạy</span></h1>
+      <p>Giáo án đầy đủ 4 tiết học chủ đề "Tôn trọng sự đa dạng của các dân tộc" – GDCD lớp 8 tích hợp GCED.</p>
+      <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="window.print()">🖨️ In giáo án (PDF)</button>
+        <a href="objectives.html" class="btn btn-outline">🎯 Xem mục tiêu</a>
+      </div>
+    </div>
+
+    <section class="section">
+      <!-- OVERVIEW -->
+      <div class="lesson-header">
+        <div>
+          <h2 style="margin:0;font-size:1.3rem;">Tôn trọng sự đa dạng của các dân tộc</h2>
+          <div class="lesson-meta">
+            <span>📚 Giáo dục Công dân – Lớp 8</span>
+            <span>⏱️ 4 tiết (180 phút)</span>
+            <span>🌍 Tích hợp GCED</span>
+            <span>🤖 Ứng dụng AI</span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.8rem;color:var(--text-muted);">Chuẩn chương trình</div>
+          <div style="font-size:0.85rem;font-weight:600;color:var(--gold);">GDPT 2018 + SDG 4.7</div>
+        </div>
+      </div>
+
+      <!-- OBJECTIVES SUMMARY -->
+      <div class="grid-3" style="margin-bottom:2.5rem;gap:1rem;">
+        <div class="card" style="border-left:3px solid var(--teal);">
+          <div style="font-size:0.75rem;color:var(--teal);font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">Kiến thức</div>
+          <ul style="list-style:none;font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.4rem;">
+            <li>• Khái niệm đa dạng văn hóa</li>
+            <li>• Biểu hiện đa dạng dân tộc</li>
+            <li>• Tầm quan trọng của tôn trọng đa dạng</li>
+            <li>• Khái niệm Công dân Toàn cầu</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left:3px solid var(--gold);">
+          <div style="font-size:0.75rem;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">Kỹ năng</div>
+          <ul style="list-style:none;font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.4rem;">
+            <li>• Nhận biết hành vi tôn trọng/không tôn trọng</li>
+            <li>• Xử lý tình huống văn hóa thực tiễn</li>
+            <li>• Sử dụng AI để tìm hiểu văn hóa</li>
+            <li>• Lập luận, trình bày quan điểm</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left:3px solid var(--rose);">
+          <div style="font-size:0.75rem;color:var(--rose);font-weight:700;text-transform:uppercase;margin-bottom:0.5rem;">Thái độ</div>
+          <ul style="list-style:none;font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.4rem;">
+            <li>• Cởi mở, tôn trọng sự khác biệt</li>
+            <li>• Phê phán hành vi kỳ thị văn hóa</li>
+            <li>• Tự hào bản sắc dân tộc Việt Nam</li>
+            <li>• Trách nhiệm với cộng đồng toàn cầu</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LESSON TABS -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="lesson-1">📖 Tiết 1</button>
+        <button class="tab-btn" data-tab="lesson-2">💡 Tiết 2</button>
+        <button class="tab-btn" data-tab="lesson-3">🤖 Tiết 3</button>
+        <button class="tab-btn" data-tab="lesson-4">✅ Tiết 4</button>
+      </div>
+
+      <div id="lesson-1" class="tab-content active">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <div class="tag mb-2">Tiết 1 / 4</div>
+            <h2 style="margin:0;font-size:1.3rem;">Khám phá sự đa dạng dân tộc thế giới</h2>
+          </div>
+          <div class="time-badge">⏱ 45 phút</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div class="activity-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-name">🎬 Khởi động <span class="time-badge">7 phút</span></div>
+              <div class="step-desc">GV chiếu hình ảnh 10 trang phục truyền thống từ 10 quốc gia khác nhau (Nhật, Kenya, Ấn Độ, Mexico...). HS quan sát và đoán tên quốc gia tương ứng. Tạo không khí vui vẻ, tò mò về sự đa dạng.</div>
+              <div class="integration-highlight">HS tiếp xúc lần đầu với hình ảnh đa dạng trang phục thế giới, kích thích tò mò tích cực về văn hóa toàn cầu.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-name">📚 Hình thành kiến thức <span class="time-badge">20 phút</span></div>
+              <div class="step-desc">HS dùng thiết bị truy cập "Bản đồ Văn hóa Thế giới" trên web học tập. Chia lớp thành 5 nhóm, mỗi nhóm phụ trách 1 châu lục. Mỗi nhóm tìm hiểu 2-3 nền văn hóa: địa hình, khí hậu, ngôn ngữ, tôn giáo, phong tục đặc trưng.</div>
+              <div class="integration-highlight">HS kết nối với dữ liệu văn hóa toàn cầu thông qua nền tảng số — thực hành kỹ năng công dân số của thế kỷ 21.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-name">🎤 Luyện tập & Trình bày <span class="time-badge">13 phút</span></div>
+              <div class="step-desc">Đại diện mỗi nhóm trình bày 3 điểm ấn tượng nhất về văn hóa châu lục được phân công (2 phút/nhóm). Các nhóm khác đặt câu hỏi, GV bổ sung và kết nối các điểm tương đồng/khác biệt giữa các nền văn hóa.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-name">📝 Đánh giá – Exit Ticket <span class="time-badge">5 phút</span></div>
+              <div class="step-desc">HS viết Exit Ticket (giấy nhỏ hoặc trên điện thoại): "1 điều mới nhất em học được hôm nay về sự đa dạng dân tộc là..." GV thu thập làm cơ sở cho tiết học tiếp theo.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1.5rem;background:rgba(0,212,184,0.04);">
+          <h4 style="font-size:0.875rem;margin-bottom:0.5rem;">🛠️ Phương tiện & Tài liệu tiết 1</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;font-size:0.8rem;color:var(--text-secondary);">
+            <span class="tag">💻 Máy tính/Điện thoại</span>
+            <span class="tag">🌐 Web GDCD Toàn Cầu</span>
+            <span class="tag">🗺️ Bản đồ Văn hóa</span>
+            <span class="tag">📺 Máy chiếu</span>
+            <span class="tag">📝 Exit Ticket</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="lesson-2" class="tab-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <div class="tag purple mb-2">Tiết 2 / 4</div>
+            <h2 style="margin:0;font-size:1.3rem;">Vì sao phải tôn trọng sự đa dạng?</h2>
+          </div>
+          <div class="time-badge">⏱ 45 phút</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div class="activity-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-name">🎬 Khởi động <span class="time-badge">5 phút</span></div>
+              <div class="step-desc">GV chiếu video ngắn (3-5 phút) về tình huống trẻ em bị trêu chọc vì trang phục dân tộc thiểu số hoặc vì ăn uống khác người. HS quan sát và chia sẻ cảm nhận ban đầu.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-name">💬 Thảo luận nhóm <span class="time-badge">15 phút</span></div>
+              <div class="step-desc">Nhóm A thảo luận: "Điều gì xảy ra nếu chúng ta KHÔNG tôn trọng sự đa dạng?" (Hệ quả tiêu cực). Nhóm B: "Điều gì xảy ra khi chúng ta TÔN TRỌNG sự đa dạng?" (Lợi ích). Mỗi nhóm trình bày kết quả bằng sơ đồ/danh sách.</div>
+              <div class="integration-highlight">Liên hệ với Tuyên ngôn Nhân quyền LHQ Điều 27 (quyền tham gia đời sống văn hóa) và SDG 10 (Giảm bất bình đẳng).</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-name">🤖 AI Tình huống <span class="time-badge">18 phút</span></div>
+              <div class="step-desc">HS truy cập module "AI Tình huống" trên web. Mỗi HS hoặc cặp đôi: (1) Bấm "Tạo tình huống" → đọc tình huống AI sinh ra, (2) Nhập cách xử lý vào ô trả lời, (3) Nhận feedback từ AI. Sau đó chia sẻ 1-2 tình huống thú vị với cả lớp.</div>
+              <div class="integration-highlight">HS áp dụng tư duy công dân toàn cầu vào tình huống thực tế. AI feedback mô phỏng đánh giá đa chiều từ góc độ văn hóa quốc tế.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-name">📌 Tổng kết <span class="time-badge">7 phút</span></div>
+              <div class="step-desc">GV tổng kết 3 lý do cần tôn trọng đa dạng: ① Đây là quyền con người phổ quát; ② Tôn trọng đa dạng mang lại lợi ích cho cả thế giới (hòa bình, phát triển); ③ Mỗi nền văn hóa đều có giá trị làm giàu cho nhân loại. HS ghi vào vở.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lesson-3" class="tab-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <div class="tag rose mb-2">Tiết 3 / 4</div>
+            <h2 style="margin:0;font-size:1.3rem;">Các biểu hiện và cách thực hành tôn trọng</h2>
+          </div>
+          <div class="time-badge">⏱ 45 phút</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div class="activity-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-name">🎭 AI Roleplay — Gặp gỡ người bạn mới <span class="time-badge">20 phút</span></div>
+              <div class="step-desc">HS truy cập module "AI Roleplay" trên web và chọn 1 nhân vật (Hana – Nhật Bản, Kipchoge – Kenya, Priya – Ấn Độ...). Nhiệm vụ: đặt tối thiểu 5 câu hỏi để hiểu về cuộc sống và văn hóa của nhân vật. Ghi lại ít nhất 3 điều thú vị học được.</div>
+              <div class="integration-highlight">Mô phỏng việc kết bạn với người từ nền văn hóa khác — xây dựng kỹ năng giao tiếp liên văn hóa (intercultural communication) của công dân toàn cầu.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-name">⚖️ Phân tích hành vi <span class="time-badge">15 phút</span></div>
+              <div class="step-desc">GV trình chiếu 6 tình huống cụ thể. HS làm việc cá nhân, phân loại mỗi tình huống vào 1 trong 3 cột: "Tôn trọng văn hóa khác" | "Chưa tôn trọng" | "Cần suy xét thêm". Thảo luận những trường hợp gây tranh luận.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-name">✍️ Cam kết hành động cá nhân <span class="time-badge">10 phút</span></div>
+              <div class="step-desc">HS viết ra 3 hành động cụ thể mà mình sẽ thực hiện trong tuần tới để thể hiện sự tôn trọng đa dạng (ví dụ: tìm hiểu về một dân tộc thiểu số VN, nói chuyện với bạn học mới...). Dán lên bảng cam kết của lớp.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lesson-4" class="tab-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <div class="tag blue mb-2">Tiết 4 / 4</div>
+            <h2 style="margin:0;font-size:1.3rem;">Kiểm tra, đánh giá và chia sẻ</h2>
+          </div>
+          <div class="time-badge">⏱ 45 phút</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div class="activity-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-name">📝 Ôn tập nhanh <span class="time-badge">10 phút</span></div>
+              <div class="step-desc">GV sử dụng tính năng "AI Tạo đề" trong mục Kiểm tra để tạo 10 câu trắc nghiệm ngẫu nhiên trong 30 giây. HS làm bài trực tiếp trên web. Kết quả hiển thị ngay sau khi nộp bài.</div>
+              <div class="integration-highlight">GV trải nghiệm ứng dụng AI tạo đề thi — tiết kiệm thời gian soạn giáo án, tập trung vào hỗ trợ học sinh.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-name">✍️ Câu hỏi tự luận – AI chấm sơ bộ <span class="time-badge">15 phút</span></div>
+              <div class="step-desc">HS trả lời câu hỏi mở (VD: "Tại sao em cần tôn trọng bạn học từ dân tộc/văn hóa khác?"). Nhập câu trả lời vào hệ thống. AI Gemini sẽ phân tích từ khóa, chấm điểm theo tiêu chí và đưa ra nhận xét tự động. GV duyệt lại kết quả và điều chỉnh nếu cần.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-name">💬 Chia sẻ & Tương tác Forum <span class="time-badge">12 phút</span></div>
+              <div class="step-desc">HS đăng lên Forum thảo luận: điều ấn tượng nhất trong cả 4 tiết học. GV và HS cùng comment, trả lời câu hỏi. Khuyến khích HS đặt câu hỏi tư duy sâu cho GV.</div>
+            </div>
+          </div>
+          <div class="activity-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-name">🏆 Tổng kết & Trao giải <span class="time-badge">8 phút</span></div>
+              <div class="step-desc">GV tổng kết toàn bộ chủ đề bằng 3 thông điệp cốt lõi. Công bố bảng điểm, trao "Huy hiệu Công dân Toàn cầu" (badge ảo) cho HS có điểm XP cao nhất. Giao nhiệm vụ về nhà: tìm hiểu thêm 1 dân tộc thiểu số VN mà em chưa biết.</div>
+              <div class="integration-highlight">Kết nối với phong trào #GlobalCitizens toàn cầu. HS hiểu rằng mình là một phần của cộng đồng thế giới 8 tỷ người đa dạng và đẹp đẽ.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVALUATION TABLE -->
+      <div style="margin-top:3rem;">
+        <h2 style="font-size:1.3rem;margin-bottom:1.25rem;">📊 Bảng đánh giá toàn chủ đề</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+            <thead>
+              <tr style="background:rgba(0,212,184,0.08);border-bottom:2px solid rgba(0,212,184,0.3);">
+                <th style="padding:0.875rem;text-align:left;color:var(--teal);">Hình thức đánh giá</th>
+                <th style="padding:0.875rem;text-align:left;color:var(--teal);">Nội dung</th>
+                <th style="padding:0.875rem;text-align:left;color:var(--teal);">Tỷ trọng</th>
+                <th style="padding:0.875rem;text-align:left;color:var(--teal);">Công cụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+                <td style="padding:0.875rem;font-weight:600;">📝 Trắc nghiệm</td>
+                <td style="padding:0.875rem;color:var(--text-secondary);">15 câu hỏi kiến thức và vận dụng</td>
+                <td style="padding:0.875rem;color:var(--gold);font-weight:700;">40%</td>
+                <td style="padding:0.875rem;"><span class="tag">Web tự động chấm</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+                <td style="padding:0.875rem;font-weight:600;">✍️ Tự luận</td>
+                <td style="padding:0.875rem;color:var(--text-secondary);">Câu hỏi mở về tôn trọng đa dạng</td>
+                <td style="padding:0.875rem;color:var(--gold);font-weight:700;">30%</td>
+                <td style="padding:0.875rem;"><span class="tag purple">AI + GV duyệt</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+                <td style="padding:0.875rem;font-weight:600;">🎭 Xử lý tình huống</td>
+                <td style="padding:0.875rem;color:var(--text-secondary);">Module AI Tình huống</td>
+                <td style="padding:0.875rem;color:var(--gold);font-weight:700;">20%</td>
+                <td style="padding:0.875rem;"><span class="tag rose">AI chấm</span></td>
+              </tr>
+              <tr>
+                <td style="padding:0.875rem;font-weight:600;">💬 Tham gia thảo luận</td>
+                <td style="padding:0.875rem;color:var(--text-secondary);">Bài đăng Forum, AI Roleplay</td>
+                <td style="padding:0.875rem;color:var(--gold);font-weight:700;">10%</td>
+                <td style="padding:0.875rem;"><span class="tag">XP tracking</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer"><p>🌏 <strong>GDCD Toàn Cầu</strong> — Kế hoạch bài dạy 📋</p></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

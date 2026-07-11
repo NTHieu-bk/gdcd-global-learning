@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng dẫn Ôn tập – GDCD Toàn Cầu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .leaderboard-item { display:flex; align-items:center; gap:12px; padding:0.875rem 1rem; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); margin-bottom:0.5rem; transition:var(--transition-fast); }
+    .leaderboard-item:hover { border-color:var(--border-glow); }
+    .leaderboard-rank { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.9rem; flex-shrink:0; }
+    .leaderboard-rank.gold { background:rgba(251,191,36,0.2); color:var(--gold); }
+    .leaderboard-rank.silver { background:rgba(156,163,196,0.2); color:#9ca3c4; }
+    .leaderboard-rank.bronze { background:rgba(205,127,50,0.2); color:#cd7f32; }
+    .leaderboard-rank.other { background:rgba(255,255,255,0.06); color:var(--text-muted); }
+    .fc-nav-btn { width:48px;height:48px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);color:var(--text-primary);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition-fast); }
+    .fc-nav-btn:hover { border-color:var(--teal); color:var(--teal); }
+    .flashcard-hint { font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:0.75rem; }
+    .quick-quiz-option { padding:0.75rem 1rem; border-radius:var(--radius-md); border:2px solid var(--border); cursor:pointer; transition:var(--transition-fast); font-size:0.875rem; margin-bottom:0.5rem; }
+    .quick-quiz-option:hover { border-color:var(--teal); background:rgba(0,212,184,0.06); }
+    .quick-quiz-option.correct { border-color:#22c55e; background:rgba(34,197,94,0.1); color:#4ade80; }
+    .quick-quiz-option.wrong { border-color:var(--rose); background:rgba(244,63,94,0.1); color:#fb7185; }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <nav class="navbar">
+    <a href="../index.html" class="nav-brand"><div class="brand-icon">🌏</div><span>GDCD Toàn Cầu</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="intro.html">Giới thiệu</a></li>
+      <li><a href="cultures.html">Bản đồ văn hóa</a></li>
+      <li><a href="activities.html">Hoạt động AI</a></li>
+      <li><a href="assessment.html">Kiểm tra</a></li>
+      <li><a href="study-guide.html" class="active">Ôn tập</a></li>
+      <li><a href="discussion.html">Thảo luận</a></li>
+    </ul>
+    <button class="nav-role-badge student" id="role-badge" onclick="showRoleModal()">👤 Tôi</button>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span><span>Hướng dẫn Ôn tập</span></div>
+      <div class="tag mb-2">📚 Hướng dẫn ôn tập</div>
+      <h1>Ôn tập <span class="gradient-text">Thông minh</span></h1>
+      <p>Flashcard, kiểm tra nhanh và bảng xếp hạng giúp bạn ôn tập hiệu quả và vui hơn.</p>
+    </div>
+
+    <section class="section">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="tab-flashcard">🃏 Flashcard</button>
+        <button class="tab-btn" data-tab="tab-quickquiz">⚡ Kiểm tra nhanh</button>
+        <button class="tab-btn" data-tab="tab-concepts">📖 Khái niệm cốt lõi</button>
+        <button class="tab-btn" data-tab="tab-leaderboard">🏆 Bảng xếp hạng</button>
+      </div>
+
+      <!-- FLASHCARD -->
+      <div class="tab-content active" id="tab-flashcard">
+        <div style="text-align:center;margin-bottom:0.75rem;font-size:0.85rem;color:var(--text-secondary);">
+          <span id="fc-current">1</span> / <span id="fc-total">10</span> thẻ
+          &nbsp;•&nbsp; Đã thuộc: <span id="fc-learned" style="color:var(--teal);">0</span>
+        </div>
+        <div class="progress-bar" style="max-width:500px;margin:0 auto 1.5rem;"><div class="progress-fill" id="fc-progress" style="width:10%"></div></div>
+
+        <!-- Card -->
+        <div class="flashcard-scene" id="fc-scene" onclick="flipCard()">
+          <div class="flashcard" id="fc-card">
+            <div class="flashcard-face flashcard-front" id="fc-front">
+              <div style="font-size:2rem;margin-bottom:1rem;">💭</div>
+              <p style="font-size:1rem;font-weight:700;line-height:1.5;" id="fc-front-text"></p>
+            </div>
+            <div class="flashcard-face flashcard-back" id="fc-back">
+              <div style="font-size:2rem;margin-bottom:1rem;">✅</div>
+              <p style="font-size:0.9rem;line-height:1.6;color:var(--text-secondary);" id="fc-back-text"></p>
+            </div>
+          </div>
+        </div>
+        <p class="flashcard-hint">👆 Click vào thẻ để lật xem đáp án</p>
+
+        <!-- Controls -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:1.5rem;">
+          <button class="fc-nav-btn" onclick="prevCard()">←</button>
+          <div style="display:flex;gap:0.75rem;">
+            <button class="btn btn-ghost btn-sm" onclick="markCard(false)">😕 Chưa thuộc</button>
+            <button class="btn btn-primary btn-sm" onclick="markCard(true)">✅ Đã thuộc</button>
+          </div>
+          <button class="fc-nav-btn" onclick="nextCard()">→</button>
+        </div>
+
+        <div style="text-align:center;margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="shuffleCards()">🔀 Xáo trộn</button>
+          <button class="btn btn-ghost btn-sm" onclick="resetFlashcards()">🔄 Làm lại từ đầu</button>
+        </div>
+      </div>
+
+      <!-- QUICK QUIZ -->
+      <div class="tab-content" id="tab-quickquiz">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <h2 style="margin:0;font-size:1.4rem;">⚡ Kiểm tra nhanh</h2>
+            <p style="color:var(--text-secondary);font-size:0.85rem;margin:0;">5 câu hỏi ngẫu nhiên • Trả lời ngay, xem đáp án ngay</p>
+          </div>
+          <button class="btn btn-primary" onclick="startQuickQuiz()">🎯 Bắt đầu</button>
+        </div>
+        <div id="quick-quiz-container">
+          <div style="text-align:center;padding:3rem;color:var(--text-muted);">
+            <div style="font-size:3rem;margin-bottom:1rem;">🎯</div>
+            <p>Nhấn "Bắt đầu" để làm bài kiểm tra nhanh 5 câu!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPTS -->
+      <div class="tab-content" id="tab-concepts">
+        <h2 style="font-size:1.4rem;margin-bottom:2rem;">📖 Khái niệm & Kiến thức cốt lõi</h2>
+        <div class="grid-2" style="gap:1.5rem;" id="concepts-grid">
+          <!-- Render from JS -->
+        </div>
+        <div style="margin-top:2rem;background:linear-gradient(135deg,rgba(0,212,184,0.08),rgba(124,58,237,0.06));border:1px solid rgba(0,212,184,0.2);border-radius:var(--radius-lg);padding:1.5rem;">
+          <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--teal);">🗝️ Từ khóa cần nhớ</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tag">Đa dạng văn hóa</span>
+            <span class="tag">Công dân toàn cầu</span>
+            <span class="tag">GCED</span>
+            <span class="tag purple">Kỳ thị chủng tộc</span>
+            <span class="tag purple">Định kiến văn hóa</span>
+            <span class="tag">54 dân tộc</span>
+            <span class="tag gold">UNESCO</span>
+            <span class="tag gold">SDG 4.7</span>
+            <span class="tag">UDHR 1948</span>
+            <span class="tag purple">Nhân ái</span>
+            <span class="tag">Tôn trọng</span>
+            <span class="tag gold">Bản sắc văn hóa</span>
+            <span class="tag">Hội nhập</span>
+            <span class="tag purple">Di sản phi vật thể</span>
+            <span class="tag">Phẩm chất công dân</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="tab-content" id="tab-leaderboard">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+          <h2 style="margin:0;font-size:1.4rem;">🏆 Bảng xếp hạng</h2>
+          <div style="font-size:0.875rem;color:var(--text-secondary);">XP của bạn: <strong style="color:var(--gold);" id="my-xp">0</strong></div>
+        </div>
+
+        <!-- My rank card -->
+        <div style="background:linear-gradient(135deg,rgba(251,191,36,0.1),rgba(0,212,184,0.08));border:1px solid rgba(251,191,36,0.25);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;" id="my-rank-card">
+          <div class="leaderboard-rank gold">?</div>
+          <div>
+            <div style="font-weight:700;" id="my-name-display">Chưa đăng nhập</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">XP của bạn: <span id="my-xp-display">0</span> • Cấp độ: <span id="my-level">🌱 Người mới</span></div>
+          </div>
+          <div style="margin-left:auto;">
+            <button class="btn btn-gold btn-sm" onclick="showRoleModal()">✏️ Cập nhật tên</button>
+          </div>
+        </div>
+
+        <div id="leaderboard-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer"><p>🌏 <strong>GDCD Toàn Cầu</strong> — Hướng dẫn ôn tập 📚</p></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    // ===== FLASHCARD =====
+    let flashcards = [];
+    let currentFCIdx = 0;
+    let learnedCards = new Set();
+    let isFlipped = false;
+
+    function initFlashcards() {
+      flashcards = [...APP_DATA.flashcards];
+      currentFCIdx = 0;
+      learnedCards = new Set();
+      renderCard();
+    }
+
+    function renderCard() {
+      const fc = flashcards[currentFCIdx];
+      if (!fc) return;
+      document.getElementById('fc-current').textContent = currentFCIdx + 1;
+      document.getElementById('fc-total').textContent = flashcards.length;
+      document.getElementById('fc-learned').textContent = learnedCards.size;
+      document.getElementById('fc-progress').style.width = ((currentFCIdx + 1) / flashcards.length * 100) + '%';
+      document.getElementById('fc-front-text').textContent = fc.front;
+      document.getElementById('fc-back-text').textContent = fc.back;
+      // Reset flip
+      const card = document.getElementById('fc-card');
+      card.classList.remove('flipped');
+      isFlipped = false;
+    }
+
+    function flipCard() {
+      const card = document.getElementById('fc-card');
+      isFlipped = !isFlipped;
+      card.classList.toggle('flipped', isFlipped);
+    }
+
+    function nextCard() {
+      if (currentFCIdx < flashcards.length - 1) { currentFCIdx++; renderCard(); }
+      else { showToast('Đã đến thẻ cuối cùng!', 'info'); }
+    }
+
+    function prevCard() {
+      if (currentFCIdx > 0) { currentFCIdx--; renderCard(); }
+    }
+
+    function markCard(learned) {
+      if (learned) {
+        learnedCards.add(currentFCIdx);
+        AppState.addXP(5);
+        showToast('✅ Đã thuộc! +5 XP', 'success');
+      } else {
+        learnedCards.delete(currentFCIdx);
+      }
+      document.getElementById('fc-learned').textContent = learnedCards.size;
+      if (learnedCards.size === flashcards.length) {
+        showToast('🎉 Xuất sắc! Bạn đã thuộc tất cả thẻ! +50 XP thưởng!', 'success');
+        AppState.addXP(50);
+        Quiz.launchConfetti();
+      }
+      nextCard();
+    }
+
+    function shuffleCards() {
+      flashcards = [...APP_DATA.flashcards].sort(() => Math.random() - 0.5);
+      currentFCIdx = 0;
+      learnedCards = new Set();
+      renderCard();
+      showToast('Đã xáo trộn thẻ!', 'info');
+    }
+
+    function resetFlashcards() {
+      initFlashcards();
+      showToast('Đã reset!', 'info');
+    }
+
+    // ===== QUICK QUIZ =====
+    let qqQuestions = [];
+    let qqIdx = 0;
+    let qqScore = 0;
+    let qqAnswered = false;
+
+    function startQuickQuiz() {
+      qqQuestions = [...APP_DATA.quizQuestions].sort(() => Math.random() - 0.5).slice(0, 5);
+      qqIdx = 0;
+      qqScore = 0;
+      renderQuickQuestion();
+    }
+
+    function renderQuickQuestion() {
+      const container = document.getElementById('quick-quiz-container');
+      if (qqIdx >= qqQuestions.length) {
+        const pct = Math.round(qqScore / qqQuestions.length * 100);
+        container.innerHTML = `
+          <div style="text-align:center;padding:2rem;">
+            <div style="font-size:4rem;margin-bottom:1rem;">${pct === 100 ? '🏆' : pct >= 60 ? '⭐' : '📚'}</div>
+            <h2 style="margin-bottom:0.5rem;">Kết quả: ${qqScore}/${qqQuestions.length} câu đúng</h2>
+            <p style="color:var(--text-secondary);">+${qqScore * 8} XP</p>
+            <button class="btn btn-primary mt-3" onclick="startQuickQuiz()">🔄 Làm lại</button>
+          </div>
+        `;
+        AppState.addXP(qqScore * 8);
+        if (pct === 100) Quiz.launchConfetti();
+        return;
+      }
+      const q = qqQuestions[qqIdx];
+      qqAnswered = false;
+      container.innerHTML = `
+        <div class="quiz-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+            <span class="quiz-question-num">Câu ${qqIdx + 1}/5</span>
+            <span class="progress-bar" style="width:100px;"><span class="progress-fill" style="width:${(qqIdx/5*100)}%;transition:width 0.3s;"></span></span>
+          </div>
+          <div class="quiz-question-text">${q.text}</div>
+          <div class="quiz-options">
+            ${q.options.map((opt, i) => `
+              <div class="quick-quiz-option" id="qq-opt-${i}" onclick="answerQuick(${i}, ${q.correct})">${opt}</div>
+            `).join('')}
+          </div>
+          <div id="qq-explanation" style="display:none;margin-top:1rem;"></div>
+          <button id="qq-next" class="btn btn-primary btn-sm mt-3" style="display:none;" onclick="nextQuick()">
+            ${qqIdx < qqQuestions.length - 1 ? 'Câu tiếp →' : '📊 Xem kết quả'}
+          </button>
+        </div>
+      `;
+    }
+
+    function answerQuick(chosen, correct) {
+      if (qqAnswered) return;
+      qqAnswered = true;
+      const isCorrect = chosen === correct;
+      if (isCorrect) qqScore++;
+      document.querySelectorAll('.quick-quiz-option').forEach((el, i) => {
+        el.style.pointerEvents = 'none';
+        if (i === correct) el.classList.add('correct');
+        else if (i === chosen && !isCorrect) el.classList.add('wrong');
+      });
+      const q = qqQuestions[qqIdx];
+      document.getElementById('qq-explanation').style.display = 'block';
+      document.getElementById('qq-explanation').innerHTML = `
+        <div style="background:rgba(0,212,184,0.06);border:1px solid rgba(0,212,184,0.2);border-radius:var(--radius-md);padding:0.75rem;font-size:0.8rem;color:var(--text-secondary);">
+          ${isCorrect ? '✅ Chính xác!' : '❌ Chưa đúng.'} 💡 ${q.explanation}
+        </div>
+      `;
+      document.getElementById('qq-next').style.display = 'inline-flex';
+    }
+
+    function nextQuick() { qqIdx++; renderQuickQuestion(); }
+
+    // ===== CONCEPTS =====
+    const concepts = [
+      { icon: '🌍', title: 'Đa dạng văn hóa', color: 'teal', content: 'Sự tồn tại của nhiều nền văn hóa, ngôn ngữ, phong tục, truyền thống khác nhau trong cùng một không gian. UNESCO coi đây là "di sản chung của nhân loại" — cần được bảo tồn và tôn trọng.' },
+      { icon: '🌐', title: 'Công dân Toàn cầu', color: 'purple', content: 'Người ý thức về vị trí của mình trong cộng đồng thế giới; có kiến thức về các vấn đề toàn cầu; tôn trọng sự đa dạng và hành động có trách nhiệm với cộng đồng.' },
+      { icon: '🇻🇳', title: '54 Dân tộc Việt Nam', color: 'gold', content: 'Việt Nam có 54 dân tộc chính thức. Người Kinh (Việt) chiếm 86%. 53 dân tộc thiểu số sống ở vùng núi, Tây Nguyên, đồng bằng. Mỗi dân tộc có tiếng nói, trang phục, phong tục và bản sắc riêng.' },
+      { icon: '⚠️', title: 'Kỳ thị chủng tộc', color: 'rose', content: 'Thái độ hoặc hành vi phân biệt, xúc phạm, gây bất lợi cho người khác dựa trên chủng tộc, màu da, nguồn gốc dân tộc. Đây là vi phạm nghiêm trọng quyền con người và bị pháp luật ngăn cấm.' },
+      { icon: '🧠', title: 'Định kiến văn hóa', color: 'blue', content: 'Xu hướng đánh giá các nền văn hóa khác dựa trên tiêu chuẩn của văn hóa mình. Dẫn đến hiểu lầm và thiếu tôn trọng. Khắc phục bằng: học hỏi, lắng nghe, đặt mình vào vị trí người khác.' },
+      { icon: '📅', title: 'Ngày 21/5 hằng năm', color: 'teal', content: 'Ngày Thế giới về Đa dạng Văn hóa vì Đối thoại và Phát triển (World Day for Cultural Diversity). Do UNESCO thiết lập sau Tuyên ngôn thế giới về Đa dạng Văn hóa năm 2001.' },
+    ];
+
+    function renderConcepts() {
+      const grid = document.getElementById('concepts-grid');
+      grid.innerHTML = concepts.map(c => `
+        <div class="card">
+          <div class="card-icon ${c.color}" style="margin-bottom:0.75rem;">${c.icon}</div>
+          <h3 style="font-size:1rem;margin-bottom:0.5rem;">${c.title}</h3>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">${c.content}</p>
+        </div>
+      `).join('');
+    }
+
+    // ===== LEADERBOARD =====
+    const mockLeaderboard = [
+      { name: 'Nguyễn Lan Anh', class: '8A1', xp: 580, role: 'student' },
+      { name: 'Trần Đức Huy', class: '8A1', xp: 440, role: 'student' },
+      { name: 'Lê Thị Mai', class: '8A2', xp: 390, role: 'student' },
+      { name: 'Phạm Minh Quân', class: '8B1', xp: 320, role: 'student' },
+      { name: 'Ngô Bảo Châu', class: '8A1', xp: 280, role: 'student' },
+    ];
+
+    function getLevel(xp) {
+      if (xp >= 600) return '🌟 Công dân Toàn cầu';
+      if (xp >= 300) return '🏛️ Học giả';
+      if (xp >= 100) return '🌍 Nhà thám hiểm';
+      return '🌱 Người mới';
+    }
+
+    function renderLeaderboard() {
+      const myXP = AppState.getXP();
+      const myName = AppState.user.name || 'Bạn';
+      document.getElementById('my-xp').textContent = myXP;
+      document.getElementById('my-xp-display').textContent = myXP;
+      document.getElementById('my-name-display').textContent = myName;
+      document.getElementById('my-level').textContent = getLevel(myXP);
+
+      // Add current user to list
+      let list = [...mockLeaderboard];
+      if (AppState.user.name) {
+        list.push({ name: AppState.user.name, class: AppState.user.class || '', xp: myXP, role: AppState.user.role || 'student' });
+      }
+      list.sort((a, b) => b.xp - a.xp);
+
+      const container = document.getElementById('leaderboard-list');
+      container.innerHTML = list.map((item, i) => {
+        const isMe = item.name === AppState.user.name;
+        const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : 'other';
+        const rankIcon = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1;
+        return `
+          <div class="leaderboard-item ${isMe ? 'style="border-color:var(--teal);background:rgba(0,212,184,0.06);"' : ''}">
+            <div class="leaderboard-rank ${rankClass}">${rankIcon}</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">${item.name} ${isMe ? '<span class="tag" style="font-size:0.6rem;margin-left:4px;">Bạn</span>' : ''}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">${item.class} • ${getLevel(item.xp)}</div>
+            </div>
+            <div style="margin-left:auto;text-align:right;">
+              <div style="font-weight:800;font-size:1rem;color:var(--gold);">${item.xp}</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">XP</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initFlashcards();
+      renderConcepts();
+      renderLeaderboard();
+    });
+  </script>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

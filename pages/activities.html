@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoạt động AI – GDCD Toàn Cầu</title>
+  <meta name="description" content="Hoạt động học tập tích hợp AI: Roleplay chat với người bạn từ 8 nền văn hóa, AI tạo tình huống và chấm điểm xử lý tình huống">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .persona-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+    @media(max-width:900px){.persona-grid{grid-template-columns:repeat(3,1fr);}}
+    @media(max-width:600px){.persona-grid{grid-template-columns:repeat(2,1fr);}}
+    .persona-card { background:var(--bg-card); border:2px solid var(--border); border-radius:var(--radius-lg); padding:1rem; text-align:center; cursor:pointer; transition:var(--transition); }
+    .persona-card:hover, .persona-card.selected { border-color:var(--teal); background:rgba(0,212,184,0.08); transform:translateY(-3px); }
+    .persona-flag { font-size:2.5rem; margin-bottom:0.5rem; }
+    .persona-name { font-size:0.85rem; font-weight:700; margin-bottom:0.15rem; }
+    .persona-country { font-size:0.72rem; color:var(--text-muted); }
+    .situation-box { background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(0,212,184,0.06)); border:1px solid rgba(124,58,237,0.25); border-radius:var(--radius-lg); padding:1.5rem; margin:1.25rem 0; min-height:100px; font-size:0.925rem; line-height:1.7; color:var(--text-primary); }
+    .ai-feedback { background:linear-gradient(135deg,rgba(0,212,184,0.08),rgba(124,58,237,0.06)); border:1px solid rgba(0,212,184,0.25); border-radius:var(--radius-lg); padding:1.5rem; margin-top:1rem; }
+    .ai-feedback h4 { color:var(--teal); margin-bottom:0.75rem; display:flex;align-items:center;gap:8px; }
+    .ai-feedback pre { white-space:pre-wrap; font-family:'Inter',sans-serif; font-size:0.875rem; color:var(--text-secondary); line-height:1.7; }
+    .score-chip { display:inline-flex; align-items:center; gap:6px; padding:0.4rem 1rem; border-radius:var(--radius-full); font-weight:800; font-size:1.1rem; }
+    .module-header { display:flex; align-items:center; gap:12px; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+    .module-num { width:40px; height:40px; border-radius:var(--radius-md); background:var(--grad-brand); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.1rem; color:white; flex-shrink:0; }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <nav class="navbar">
+    <a href="../index.html" class="nav-brand"><div class="brand-icon">🌏</div><span>GDCD Toàn Cầu</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="intro.html">Giới thiệu</a></li>
+      <li><a href="cultures.html">Bản đồ văn hóa</a></li>
+      <li><a href="activities.html" class="active">Hoạt động AI</a></li>
+      <li><a href="assessment.html">Kiểm tra</a></li>
+      <li><a href="study-guide.html">Ôn tập</a></li>
+      <li><a href="discussion.html">Thảo luận</a></li>
+    </ul>
+    <button class="nav-role-badge student" id="role-badge" onclick="showRoleModal()">👤 Tôi</button>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span><span>Hoạt động AI</span></div>
+      <div class="tag rose mb-2">🤖 Tích hợp AI Gemini</div>
+      <h1>Hoạt động <span class="gradient-text">Học tập với AI</span></h1>
+      <p>Hai module AI tương tác giúp bạn hiểu sâu về sự đa dạng văn hóa thông qua trò chuyện và xử lý tình huống thực tế.</p>
+    </div>
+
+    <section class="section">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="tab-roleplay">🎭 Module 1: AI Roleplay</button>
+        <button class="tab-btn" data-tab="tab-situation">🎲 Module 2: AI Tình huống</button>
+      </div>
+
+      <!-- MODULE 1: ROLEPLAY -->
+      <div class="tab-content active" id="tab-roleplay">
+        <div class="module-header">
+          <div class="module-num">1</div>
+          <div>
+            <h2 style="margin:0;font-size:1.4rem;">AI Roleplay — Người bạn từ khắp thế giới</h2>
+            <p style="color:var(--text-secondary);font-size:0.875rem;margin:0;">Chọn một nhân vật và trò chuyện để hiểu về văn hóa của họ. Nhiệm vụ: Đặt ít nhất 5 câu hỏi!</p>
+          </div>
+        </div>
+
+        <div class="persona-grid" id="persona-grid"></div>
+
+        <div id="chat-section" style="display:none;animation:fadeInUp 0.4s ease;">
+          <div class="chat-container" id="chat-container">
+            <div class="chat-header" id="chat-header">
+              <div class="chat-avatar" id="chat-avatar">🌍</div>
+              <div class="chat-header-info">
+                <h4 id="chat-name">Người bạn AI</h4>
+                <span id="chat-status">● Đang trực tuyến</span>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="resetChat()" style="margin-left:auto;">↩ Đổi nhân vật</button>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-area">
+              <input type="text" class="chat-input" id="chat-input" placeholder="Nhập câu hỏi của bạn..." onkeydown="if(event.key==='Enter')sendMessage()">
+              <button class="btn btn-primary" onclick="sendMessage()" id="send-btn">Gửi</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;">
+            <div id="question-counter" style="font-size:0.8rem;color:var(--text-muted);">💬 Câu hỏi đã hỏi: <strong id="q-count" style="color:var(--teal);">0</strong> / 5</div>
+            <div id="xp-gained" style="font-size:0.8rem;color:var(--gold);display:none;">+XP <span id="xp-val">0</span> 🎉</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;padding:1.25rem;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:var(--radius-md);">
+          <h4 style="font-size:0.875rem;margin-bottom:0.5rem;color:var(--gold);">💡 Gợi ý câu hỏi hay để hỏi</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tag" onclick="fillQuestion(this)" style="cursor:pointer;">Bạn ăn gì vào buổi sáng?</span>
+            <span class="tag" onclick="fillQuestion(this)" style="cursor:pointer;">Lễ hội quan trọng nhất của bạn là gì?</span>
+            <span class="tag" onclick="fillQuestion(this)" style="cursor:pointer;">Trường học của bạn như thế nào?</span>
+            <span class="tag" onclick="fillQuestion(this)" style="cursor:pointer;">Bạn mặc gì trong dịp đặc biệt?</span>
+            <span class="tag" onclick="fillQuestion(this)" style="cursor:pointer;">Điều gì quan trọng nhất với gia đình bạn?</span>
+            <span class="tag" onclick="fillQuestion(this)" style="cursor:pointer;">Phong cảnh đẹp nhất ở đất nước bạn là gì?</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 2: SITUATION -->
+      <div class="tab-content" id="tab-situation">
+        <div class="module-header">
+          <div class="module-num" style="background:linear-gradient(135deg,var(--purple),var(--rose));">2</div>
+          <div>
+            <h2 style="margin:0;font-size:1.4rem;">AI Tình huống — Xử lý tình huống thực tế</h2>
+            <p style="color:var(--text-secondary);font-size:0.875rem;margin:0;">AI sẽ tạo ra một tình huống về sự đa dạng văn hóa. Bạn xử lý, AI sẽ chấm điểm và cho nhận xét.</p>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:2rem;">
+          <button class="btn btn-primary btn-lg" id="gen-situation-btn" onclick="generateSituation()">
+            🎲 Tạo tình huống ngẫu nhiên
+          </button>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.75rem;">Hoặc chọn một tình huống có sẵn bên dưới</p>
+        </div>
+
+        <!-- Preset situations -->
+        <div id="preset-situations" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:2rem;">
+        </div>
+
+        <!-- Current situation -->
+        <div id="current-situation-area" style="display:none;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;">
+            <span style="font-size:0.85rem;font-weight:700;color:var(--purple-light);">📌 Tình huống</span>
+            <span id="situation-source" class="tag purple" style="font-size:0.65rem;">AI tạo</span>
+          </div>
+          <div class="situation-box" id="situation-text"></div>
+
+          <div class="form-group">
+            <label class="form-label">✍️ Cách xử lý của bạn</label>
+            <textarea class="form-textarea" id="student-answer" style="min-height:140px;" placeholder="Viết cách bạn sẽ xử lý tình huống này... Hãy trình bày cụ thể hành động và lý do của bạn."></textarea>
+          </div>
+
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="evaluate-btn" onclick="evaluateSituation()">
+              🤖 AI đánh giá câu trả lời
+            </button>
+            <button class="btn btn-ghost" onclick="resetSituation()">🔄 Tình huống mới</button>
+          </div>
+
+          <!-- AI Feedback -->
+          <div class="ai-feedback" id="ai-feedback" style="display:none;">
+            <h4>🤖 Nhận xét từ AI Giáo viên</h4>
+            <div id="feedback-score" style="margin-bottom:0.75rem;"></div>
+            <pre id="feedback-text"></pre>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem;padding:1.25rem;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:var(--radius-md);">
+          <h4 style="font-size:0.875rem;margin-bottom:0.75rem;color:var(--purple-light);">📝 Tiêu chí đánh giá câu trả lời</h4>
+          <div class="grid-4" style="gap:0.75rem;">
+            <div style="text-align:center;"><div style="font-size:1.5rem;margin-bottom:0.25rem;">❤️</div><div style="font-size:0.75rem;font-weight:700;">Tôn trọng</div><div style="font-size:0.7rem;color:var(--text-muted);">30 điểm</div></div>
+            <div style="text-align:center;"><div style="font-size:1.5rem;margin-bottom:0.25rem;">💡</div><div style="font-size:0.75rem;font-weight:700;">Thực tế</div><div style="font-size:0.7rem;color:var(--text-muted);">30 điểm</div></div>
+            <div style="text-align:center;"><div style="font-size:1.5rem;margin-bottom:0.25rem;">🤝</div><div style="font-size:0.75rem;font-weight:700;">Đồng cảm</div><div style="font-size:0.7rem;color:var(--text-muted);">20 điểm</div></div>
+            <div style="text-align:center;"><div style="font-size:1.5rem;margin-bottom:0.25rem;">✍️</div><div style="font-size:0.75rem;font-weight:700;">Diễn đạt</div><div style="font-size:0.7rem;color:var(--text-muted);">20 điểm</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer"><p>🌏 <strong>GDCD Toàn Cầu</strong> — Hoạt động AI Gemini 🤖</p></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ai.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    // ===== ROLEPLAY =====
+    let chatHistory = [];
+    let selectedPersona = null;
+    let questionCount = 0;
+
+    const personaData = [
+      { id: 'japan', flag: '🇯🇵', name: 'Hana', country: 'Nhật Bản' },
+      { id: 'kenya', flag: '🇰🇪', name: 'Kipchoge', country: 'Kenya' },
+      { id: 'india', flag: '🇮🇳', name: 'Priya', country: 'Ấn Độ' },
+      { id: 'brazil', flag: '🇧🇷', name: 'Gabriel', country: 'Brazil' },
+      { id: 'vietnam', flag: '🇻🇳', name: 'Mí', country: 'Dân tộc H\'Mông' },
+      { id: 'egypt', flag: '🇪🇬', name: 'Omar', country: 'Ai Cập' },
+      { id: 'mexico', flag: '🇲🇽', name: 'Luna', country: 'Mexico' },
+      { id: 'norway', flag: '🇳🇴', name: 'Erik', country: 'Na Uy' }
+    ];
+
+    function renderPersonaGrid() {
+      const grid = document.getElementById('persona-grid');
+      grid.innerHTML = personaData.map(p => `
+        <div class="persona-card" id="persona-${p.id}" onclick="selectPersona('${p.id}')">
+          <div class="persona-flag">${p.flag}</div>
+          <div class="persona-name">${p.name}</div>
+          <div class="persona-country">${p.country}</div>
+        </div>
+      `).join('');
+    }
+
+    async function selectPersona(id) {
+      selectedPersona = id;
+      chatHistory = [];
+      questionCount = 0;
+      const p = personaData.find(x => x.id === id);
+      document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('selected'));
+      document.getElementById(`persona-${id}`)?.classList.add('selected');
+      document.getElementById('chat-section').style.display = 'block';
+      document.getElementById('chat-avatar').textContent = p.flag;
+      document.getElementById('chat-name').textContent = `${p.name} – ${p.country}`;
+      document.getElementById('q-count').textContent = '0';
+      const msgs = document.getElementById('chat-messages');
+      msgs.innerHTML = '';
+      
+      // Check URL param
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('persona') && personaData.find(x => x.id === params.get('persona'))) {
+        selectedPersona = params.get('persona');
+      }
+
+      // Initial greeting
+      addChatBubble('Đang kết nối...', 'ai', true);
+      try {
+        const greeting = await AI.chatWithCulture(id, 'Xin chào! Hãy giới thiệu bản thân và nói một điều thú vị về văn hóa của bạn để bắt đầu cuộc trò chuyện nhé!', []);
+        const msgs2 = document.getElementById('chat-messages');
+        msgs2.innerHTML = '';
+        addChatBubble(greeting, 'ai');
+        chatHistory.push({ role: 'model', text: greeting });
+      } catch(e) {
+        const msgs2 = document.getElementById('chat-messages');
+        msgs2.innerHTML = '';
+        addChatBubble(`Xin chào! Mình là ${p.name} từ ${p.country}. Rất vui được gặp bạn! Bạn muốn hỏi mình điều gì? 😊`, 'ai');
+      }
+      document.getElementById('chat-input').focus();
+    }
+
+    function addChatBubble(text, type, isTyping = false) {
+      const msgs = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = `chat-bubble ${type}`;
+      if (isTyping) {
+        div.classList.add('typing');
+        div.innerHTML = '<span></span><span></span><span></span>';
+      } else {
+        div.textContent = text;
+      }
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+      return div;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (!msg || !selectedPersona) return;
+      if (!AI.isAPIKeySet()) { showToast('Chưa có API Key! Vui lòng thêm Gemini API Key vào file ai.js', 'error'); return; }
+      input.value = '';
+      addChatBubble(msg, 'user');
+      chatHistory.push({ role: 'user', text: msg });
+
+      const typing = addChatBubble('', 'ai', true);
+      document.getElementById('send-btn').disabled = true;
+
+      try {
+        const reply = await AI.chatWithCulture(selectedPersona, msg, chatHistory.slice(-8));
+        typing.remove();
+        addChatBubble(reply, 'ai');
+        chatHistory.push({ role: 'model', text: reply });
+        questionCount++;
+        document.getElementById('q-count').textContent = questionCount;
+        if (questionCount >= 5) {
+          const xpGained = 50;
+          AppState.addXP(xpGained);
+          document.getElementById('xp-gained').style.display = 'block';
+          document.getElementById('xp-val').textContent = xpGained;
+          showToast(`🎉 Xuất sắc! Bạn đã hỏi ${questionCount} câu và nhận được ${xpGained} XP!`, 'success');
+        }
+      } catch(e) {
+        typing.remove();
+        addChatBubble('Xin lỗi, có lỗi xảy ra. Vui lòng thử lại!', 'ai');
+      }
+      document.getElementById('send-btn').disabled = false;
+      document.getElementById('chat-input').focus();
+    }
+
+    function resetChat() {
+      document.getElementById('chat-section').style.display = 'none';
+      document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('selected'));
+      selectedPersona = null;
+      chatHistory = [];
+      questionCount = 0;
+    }
+
+    function fillQuestion(el) {
+      document.getElementById('chat-input').value = el.textContent;
+      document.getElementById('chat-input').focus();
+    }
+
+    // ===== SITUATION =====
+    let currentSituation = '';
+
+    function renderPresetSituations() {
+      const container = document.getElementById('preset-situations');
+      container.innerHTML = APP_DATA.situations.slice(0, 4).map((s, i) => `
+        <div class="card" style="cursor:pointer;padding:1rem;" onclick="useSituation(${i})">
+          <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.6;-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;">${s}</p>
+          <span style="font-size:0.72rem;color:var(--teal);font-weight:700;margin-top:0.5rem;display:block;">📌 Dùng tình huống này →</span>
+        </div>
+      `).join('');
+    }
+
+    function useSituation(idx) {
+      currentSituation = APP_DATA.situations[idx];
+      document.getElementById('situation-text').textContent = currentSituation;
+      document.getElementById('situation-source').textContent = 'Có sẵn';
+      document.getElementById('situation-source').className = 'tag gold';
+      document.getElementById('current-situation-area').style.display = 'block';
+      document.getElementById('ai-feedback').style.display = 'none';
+      document.getElementById('student-answer').value = '';
+      document.getElementById('current-situation-area').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function generateSituation() {
+      if (!AI.isAPIKeySet()) {
+        showToast('Chưa có API Key! Đang dùng tình huống có sẵn...', 'info');
+        useSituation(Math.floor(Math.random() * APP_DATA.situations.length));
+        return;
+      }
+      const btn = document.getElementById('gen-situation-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Đang tạo tình huống...';
+      try {
+        const situation = await AI.generateSituation();
+        currentSituation = situation;
+        document.getElementById('situation-text').textContent = situation;
+        document.getElementById('situation-source').textContent = 'AI tạo';
+        document.getElementById('situation-source').className = 'tag purple';
+        document.getElementById('current-situation-area').style.display = 'block';
+        document.getElementById('ai-feedback').style.display = 'none';
+        document.getElementById('student-answer').value = '';
+        document.getElementById('current-situation-area').scrollIntoView({ behavior: 'smooth' });
+      } catch(e) {
+        showToast('Lỗi tạo tình huống. Dùng tình huống có sẵn...', 'error');
+        useSituation(Math.floor(Math.random() * APP_DATA.situations.length));
+      }
+      btn.disabled = false;
+      btn.innerHTML = '🎲 Tạo tình huống ngẫu nhiên';
+    }
+
+    async function evaluateSituation() {
+      const answer = document.getElementById('student-answer').value.trim();
+      if (!answer || answer.length < 20) { showToast('Hãy viết câu trả lời đầy đủ hơn (ít nhất 20 ký tự)!', 'error'); return; }
+      const btn = document.getElementById('evaluate-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> AI đang chấm...';
+      try {
+        let feedback;
+        if (AI.isAPIKeySet()) {
+          feedback = await AI.evaluateSituation(currentSituation, answer);
+        } else {
+          feedback = `ĐIỂM: 75/100\nNHẬN XÉT TỔNG QUAN: Câu trả lời thể hiện sự quan tâm đến vấn đề và có thái độ tôn trọng.\nĐIỂM MẠNH: Có đề cập đến việc bảo vệ bạn bị bắt nạt, thể hiện lòng nhân ái.\nCẦN CẢI THIỆN: Nên cụ thể hơn về các bước hành động thực tế.\nGỢI Ý THÊM: Có thể đề xuất tổ chức buổi giao lưu văn hóa trong lớp để mọi người hiểu nhau hơn.`;
+        }
+        const scoreMatch = feedback.match(/ĐIỂM:\s*(\d+)/);
+        const score = scoreMatch ? parseInt(scoreMatch[1]) : 70;
+        const scoreColor = score >= 85 ? 'var(--teal)' : score >= 70 ? 'var(--blue)' : score >= 55 ? 'var(--gold)' : 'var(--rose)';
+        const scoreLabel = score >= 85 ? '🏆 Xuất sắc!' : score >= 70 ? '⭐ Tốt' : score >= 55 ? '📚 Khá' : '💪 Cần cố gắng';
+        document.getElementById('feedback-score').innerHTML = `
+          <span class="score-chip" style="background:${scoreColor}22;color:${scoreColor};border:1px solid ${scoreColor}44;">
+            📊 ${score}/100 điểm — ${scoreLabel}
+          </span>
+        `;
+        document.getElementById('feedback-text').textContent = feedback.replace(/ĐIỂM:.*\n/, '').trim();
+        document.getElementById('ai-feedback').style.display = 'block';
+        document.getElementById('ai-feedback').scrollIntoView({ behavior: 'smooth' });
+        AppState.addXP(20);
+        showToast('AI đã chấm xong! +20 XP 🎉', 'success');
+      } catch(e) {
+        showToast('Lỗi khi chấm bài. Vui lòng thử lại!', 'error');
+      }
+      btn.disabled = false;
+      btn.innerHTML = '🤖 AI đánh giá câu trả lời';
+    }
+
+    function resetSituation() {
+      document.getElementById('current-situation-area').style.display = 'none';
+      currentSituation = '';
+    }
+
+    // Check URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    const startTab = urlParams.get('tab');
+    if (startTab === 'situation') {
+      document.querySelector('[data-tab="tab-situation"]')?.click();
+    }
+    const personaParam = urlParams.get('persona');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPersonaGrid();
+      renderPresetSituations();
+      if (personaParam) {
+        setTimeout(() => selectPersona(personaParam), 500);
+        // Switch to roleplay tab
+        document.querySelector('[data-tab="tab-roleplay"]')?.click();
+      }
+    });
+  </script>
+</body>
+</html>

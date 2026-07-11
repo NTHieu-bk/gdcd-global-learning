@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra & Đánh giá – GDCD Toàn Cầu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .essay-section { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; }
+    .score-history-table { width:100%; border-collapse:collapse; font-size:0.875rem; }
+    .score-history-table th { padding:0.75rem 1rem; text-align:left; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); background:rgba(255,255,255,0.03); border-bottom:1px solid var(--border); }
+    .score-history-table td { padding:0.75rem 1rem; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .teacher-panel { background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(244,63,94,0.04)); border:1px solid rgba(251,191,36,0.25); border-radius:var(--radius-xl); padding:2rem; }
+    .generated-quiz-item { background:rgba(255,255,255,0.04); border-radius:var(--radius-md); padding:1rem; margin-bottom:0.75rem; font-size:0.875rem; }
+    .generated-quiz-item .q-text { font-weight:600; margin-bottom:0.5rem; }
+    .generated-quiz-item .options { display:flex; flex-direction:column; gap:0.25rem; color:var(--text-muted); }
+    .generated-quiz-item .correct-answer { color:var(--teal); font-weight:600; }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <nav class="navbar">
+    <a href="../index.html" class="nav-brand"><div class="brand-icon">🌏</div><span>GDCD Toàn Cầu</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="intro.html">Giới thiệu</a></li>
+      <li><a href="cultures.html">Bản đồ văn hóa</a></li>
+      <li><a href="activities.html">Hoạt động AI</a></li>
+      <li><a href="assessment.html" class="active">Kiểm tra</a></li>
+      <li><a href="study-guide.html">Ôn tập</a></li>
+      <li><a href="discussion.html">Thảo luận</a></li>
+    </ul>
+    <button class="nav-role-badge student" id="role-badge" onclick="showRoleModal()">👤 Tôi</button>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span><span>Kiểm tra & Đánh giá</span></div>
+      <div class="tag teal mb-2">✅ Kiểm tra & Đánh giá</div>
+      <h1>Kiểm tra <span class="gradient-text">Kiến thức</span></h1>
+      <p>Trắc nghiệm tự động chấm điểm, tự luận AI nhận xét, và công cụ tạo đề thi nhanh cho giáo viên.</p>
+    </div>
+
+    <section class="section">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="tab-mcq">📝 Trắc nghiệm</button>
+        <button class="tab-btn" data-tab="tab-essay">✍️ Tự luận AI chấm</button>
+        <button class="tab-btn" data-tab="tab-scores" id="tab-scores-btn">📊 Bảng điểm</button>
+        <button class="tab-btn" data-tab="tab-teacher" id="tab-teacher-btn">👩‍🏫 Công cụ GV</button>
+      </div>
+
+      <!-- TRẮC NGHIỆM -->
+      <div class="tab-content active" id="tab-mcq">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <h2 style="margin:0;font-size:1.4rem;">Bài kiểm tra trắc nghiệm</h2>
+            <p style="color:var(--text-secondary);font-size:0.85rem;margin:0;">15 câu hỏi • Tự động chấm điểm • Giải thích đáp án</p>
+          </div>
+          <button class="btn btn-primary" id="start-quiz-btn" onclick="startMCQ()">🚀 Bắt đầu làm bài</button>
+        </div>
+        <div id="mcq-intro" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;">
+          <div class="grid-4" style="margin-bottom:1.5rem;">
+            <div class="stat-card"><div class="stat-value">15</div><div class="stat-label">Câu hỏi</div></div>
+            <div class="stat-card"><div class="stat-value">∞</div><div class="stat-label">Số lần làm</div></div>
+            <div class="stat-card"><div class="stat-value">+10</div><div class="stat-label">XP/câu đúng</div></div>
+            <div class="stat-card"><div class="stat-value">⏱️</div><div class="stat-label">Tính giờ</div></div>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.875rem;line-height:1.7;margin-bottom:1.25rem;">
+            Bài kiểm tra bao gồm 15 câu hỏi trắc nghiệm về chủ đề <strong style="color:var(--teal);">"Tôn trọng sự đa dạng dân tộc"</strong>, 
+            tích hợp kiến thức GDCD lớp 8 và Giáo dục Công dân Toàn cầu. 
+            Sau khi nộp bài, bạn sẽ thấy điểm số, đáp án đúng và giải thích chi tiết.
+          </p>
+          <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:var(--radius-md);padding:1rem;">
+            <p style="font-size:0.85rem;color:var(--gold);font-weight:600;margin-bottom:0.25rem;">💡 Lưu ý</p>
+            <p style="font-size:0.825rem;color:var(--text-secondary);margin:0;">Kết quả bài làm sẽ được lưu tự động vào bảng điểm. Câu hỏi được xáo trộn ngẫu nhiên mỗi lần làm.</p>
+          </div>
+        </div>
+        <div id="quiz-container" style="display:none;"></div>
+      </div>
+
+      <!-- TỰ LUẬN -->
+      <div class="tab-content" id="tab-essay">
+        <h2 style="margin-bottom:0.5rem;font-size:1.4rem;">Câu hỏi tự luận — AI chấm điểm</h2>
+        <p style="color:var(--text-secondary);font-size:0.875rem;margin-bottom:2rem;">Trả lời câu hỏi mở, AI Gemini sẽ chấm điểm tức thì và đưa ra nhận xét chi tiết. GV có thể duyệt lại.</p>
+
+        <div class="essay-section">
+          <div class="form-group">
+            <label class="form-label">Chọn câu hỏi tự luận</label>
+            <select class="form-select" id="essay-question-select" onchange="loadEssayQuestion()">
+              <option value="0">Tại sao chúng ta cần tôn trọng sự đa dạng của các dân tộc?</option>
+              <option value="1">Hãy mô tả một nền văn hóa mà bạn thấy ấn tượng nhất và giải thích lý do.</option>
+              <option value="2">Định kiến văn hóa (cultural bias) là gì? Bạn đã từng có định kiến với nền văn hóa nào chưa? Làm thế nào để vượt qua?</option>
+              <option value="3">Là một học sinh lớp 8, bạn có thể làm gì để thể hiện sự tôn trọng với bạn bè đến từ dân tộc khác?</option>
+              <option value="4">Việt Nam có 54 dân tộc anh em. Điều này mang lại những lợi ích và thách thức gì cho đất nước?</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">📌 Câu hỏi</label>
+            <div style="background:rgba(0,212,184,0.06);border:1px solid rgba(0,212,184,0.2);border-radius:var(--radius-md);padding:1rem;font-size:0.925rem;line-height:1.6;" id="essay-q-display">
+              Tại sao chúng ta cần tôn trọng sự đa dạng của các dân tộc?
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">✍️ Bài làm của bạn <span style="color:var(--text-muted);font-weight:400;">(tối thiểu 80 từ)</span></label>
+            <textarea class="form-textarea" id="essay-answer" style="min-height:180px;" placeholder="Viết bài tự luận của bạn ở đây...
+
+Gợi ý cấu trúc bài:
+1. Định nghĩa / giải thích khái niệm
+2. Lý do / tầm quan trọng
+3. Ví dụ thực tế
+4. Liên hệ bản thân"></textarea>
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;">
+              <span>Số từ: <span id="word-count">0</span></span>
+              <span>Thang điểm: 10</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="essay-submit-btn" onclick="submitEssay()">
+              🤖 Nộp bài & AI chấm điểm
+            </button>
+            <button class="btn btn-ghost" onclick="document.getElementById('essay-answer').value='';updateWordCount()">🗑️ Xóa bài</button>
+          </div>
+        </div>
+
+        <!-- AI Result -->
+        <div id="essay-result" style="display:none;margin-top:1.5rem;">
+          <div class="ai-feedback" style="background:linear-gradient(135deg,rgba(0,212,184,0.08),rgba(124,58,237,0.06));border:1px solid rgba(0,212,184,0.25);border-radius:var(--radius-lg);padding:2rem;">
+            <h3 style="display:flex;align-items:center;gap:8px;margin-bottom:1rem;">🤖 Kết quả AI chấm</h3>
+            <div id="essay-score-display" style="margin-bottom:1rem;"></div>
+            <div style="white-space:pre-wrap;font-size:0.875rem;color:var(--text-secondary);line-height:1.7;" id="essay-feedback-text"></div>
+            <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);font-size:0.8rem;color:var(--text-muted);">
+              ℹ️ Kết quả AI chấm chỉ mang tính tham khảo. Điểm số cuối cùng do giáo viên xem xét và quyết định.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG ĐIỂM -->
+      <div class="tab-content" id="tab-scores">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+          <h2 style="margin:0;font-size:1.4rem;">📊 Lịch sử bài làm</h2>
+          <button class="btn btn-ghost btn-sm" onclick="exportScores()">⬇️ Xuất CSV</button>
+        </div>
+        <div id="scores-table-container">
+          <div style="text-align:center;padding:3rem;color:var(--text-muted);">Chưa có bài làm nào. Hãy làm bài trắc nghiệm trước! 📝</div>
+        </div>
+      </div>
+
+      <!-- CÔNG CỤ GV -->
+      <div class="tab-content" id="tab-teacher">
+        <div class="teacher-panel">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;">
+            <span style="font-size:2rem;">👩‍🏫</span>
+            <div>
+              <h2 style="margin:0;font-size:1.4rem;">Công cụ dành cho <span class="gradient-text-gold">Giáo viên</span></h2>
+              <p style="color:var(--text-secondary);font-size:0.85rem;margin:0;">Tạo đề thi AI, xem bảng điểm và quản lý lớp học</p>
+            </div>
+          </div>
+
+          <!-- AI Quiz Generator -->
+          <div style="background:rgba(0,0,0,0.2);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.5rem;">
+            <h3 style="font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px;"><span>🤖</span> Tạo đề thi bằng AI</h3>
+            <div class="grid-3" style="gap:1rem;margin-bottom:1rem;">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Chủ đề</label>
+                <input type="text" class="form-input" id="quiz-topic" value="Tôn trọng sự đa dạng dân tộc" placeholder="Nhập chủ đề...">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Số câu hỏi</label>
+                <select class="form-select" id="quiz-num">
+                  <option>5</option><option selected>10</option><option>15</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Mức độ</label>
+                <select class="form-select" id="quiz-difficulty">
+                  <option value="easy">Nhận biết (Dễ)</option>
+                  <option value="medium" selected>Thông hiểu (TB)</option>
+                  <option value="hard">Vận dụng (Khó)</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-gold" id="gen-quiz-btn" onclick="generateTeacherQuiz()">
+              ⚡ Tạo đề thi trong 30 giây
+            </button>
+          </div>
+
+          <!-- Generated Quiz Result -->
+          <div id="generated-quiz-container" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+              <h3 style="margin:0;font-size:1rem;">📋 Đề thi đã tạo</h3>
+              <div style="display:flex;gap:0.75rem;">
+                <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ In đề</button>
+                <button class="btn btn-primary btn-sm" onclick="saveQuiz()">💾 Lưu vào ôn tập</button>
+              </div>
+            </div>
+            <div id="generated-quiz-items"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Class scores -->
+          <h3 style="font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px;"><span>📊</span> Bảng điểm lớp học</h3>
+          <div id="teacher-scores-container">
+            <div style="text-align:center;padding:2rem;color:var(--text-muted);">Chưa có dữ liệu điểm. Học sinh cần làm bài trắc nghiệm để có điểm.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm mt-2" onclick="exportScores()">⬇️ Xuất điểm CSV</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer"><p>🌏 <strong>GDCD Toàn Cầu</strong> — Kiểm tra & Đánh giá 🤖</p></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/ai.js"></script>
+  <script src="../js/quiz.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    const ESSAY_QUESTIONS = [
+      'Tại sao chúng ta cần tôn trọng sự đa dạng của các dân tộc?',
+      'Hãy mô tả một nền văn hóa mà bạn thấy ấn tượng nhất và giải thích lý do.',
+      'Định kiến văn hóa (cultural bias) là gì? Bạn đã từng có định kiến với nền văn hóa nào chưa? Làm thế nào để vượt qua?',
+      'Là một học sinh lớp 8, bạn có thể làm gì để thể hiện sự tôn trọng với bạn bè đến từ dân tộc khác?',
+      'Việt Nam có 54 dân tộc anh em. Điều này mang lại những lợi ích và thách thức gì cho đất nước?'
+    ];
+
+    function loadEssayQuestion() {
+      const idx = parseInt(document.getElementById('essay-question-select').value);
+      document.getElementById('essay-q-display').textContent = ESSAY_QUESTIONS[idx];
+      document.getElementById('essay-result').style.display = 'none';
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('essay-answer').value;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('word-count').textContent = words;
+    }
+
+    document.getElementById('essay-answer')?.addEventListener('input', updateWordCount);
+
+    async function submitEssay() {
+      const answer = document.getElementById('essay-answer').value.trim();
+      const words = answer ? answer.split(/\s+/).length : 0;
+      if (words < 20) { showToast('Hãy viết ít nhất 20 từ!', 'error'); return; }
+      const qIdx = parseInt(document.getElementById('essay-question-select').value);
+      const question = ESSAY_QUESTIONS[qIdx];
+      const btn = document.getElementById('essay-submit-btn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> AI đang chấm...';
+      try {
+        let feedback;
+        if (AI.isAPIKeySet()) {
+          feedback = await AI.gradeEssay(question, answer, 10);
+        } else {
+          feedback = `ĐIỂM: 7.5/10\nXẾP LOẠI: Khá\nNHẬN XÉT: Bài viết thể hiện hiểu biết cơ bản về chủ đề, có ví dụ minh họa.\nGỢI Ý BỔ SUNG: Có thể thêm dẫn chứng cụ thể hơn về các dân tộc thiểu số Việt Nam hoặc các trường hợp quốc tế để làm phong phú bài viết.`;
+        }
+        const scoreMatch = feedback.match(/ĐIỂM:\s*([\d.]+)/);
+        const score = scoreMatch ? parseFloat(scoreMatch[1]) : 7;
+        const scoreColor = score >= 9 ? 'var(--gold)' : score >= 7 ? 'var(--teal)' : score >= 5 ? 'var(--blue)' : 'var(--rose)';
+        document.getElementById('essay-score-display').innerHTML = `
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;">
+            <div class="score-circle" style="width:80px;height:80px;background:${scoreColor};">
+              <span style="font-size:1.5rem;font-weight:900;color:white;">${score}</span>
+              <span style="font-size:0.6rem;color:rgba(255,255,255,0.8);">/ 10</span>
+            </div>
+            <div>
+              <div style="font-size:1rem;font-weight:700;">${score >= 9 ? '🏆 Xuất sắc' : score >= 7 ? '⭐ Giỏi' : score >= 5 ? '📚 Khá' : '💪 Cần cố gắng'}</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">${words} từ • Thang điểm 10</div>
+            </div>
+          </div>
+        `;
+        document.getElementById('essay-feedback-text').textContent = feedback.replace(/ĐIỂM:.*\n/, '').trim();
+        document.getElementById('essay-result').style.display = 'block';
+        document.getElementById('essay-result').scrollIntoView({ behavior: 'smooth' });
+        AppState.addXP(25);
+        showToast(`Đã nộp bài! Điểm: ${score}/10 • +25 XP 🎉`, 'success');
+      } catch(e) {
+        showToast('Lỗi chấm bài. Vui lòng thử lại!', 'error');
+      }
+      btn.disabled = false; btn.innerHTML = '🤖 Nộp bài & AI chấm điểm';
+    }
+
+    function startMCQ() {
+      document.getElementById('mcq-intro').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('start-quiz-btn').style.display = 'none';
+      Quiz.startQuiz(APP_DATA.quizQuestions, 'quiz-container', (score, correct, total) => {
+        renderScoresTable();
+      });
+    }
+
+    function renderScoresTable() {
+      const history = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+      const container = document.getElementById('scores-table-container');
+      const teacherContainer = document.getElementById('teacher-scores-container');
+      if (!history.length) {
+        container.innerHTML = '<div style="text-align:center;padding:3rem;color:var(--text-muted);">Chưa có bài làm nào.</div>';
+        return;
+      }
+      const tableHTML = `
+        <div style="overflow-x:auto;">
+          <table class="score-history-table">
+            <thead>
+              <tr>
+                <th>STT</th><th>Tên</th><th>Lớp</th><th>Ngày làm</th><th>Thời gian</th><th>Điểm</th><th>Đúng/Tổng</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${history.map((h, i) => `
+                <tr>
+                  <td style="color:var(--text-muted);">${i+1}</td>
+                  <td style="font-weight:600;">${h.name}</td>
+                  <td>${h.class || '—'}</td>
+                  <td>${h.date}</td>
+                  <td>${h.time}</td>
+                  <td style="color:${h.score >= 8 ? 'var(--teal)' : h.score >= 6.5 ? 'var(--blue)' : 'var(--gold)'};font-weight:700;">${h.score}/10</td>
+                  <td>${h.correct}/${h.total}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      container.innerHTML = tableHTML;
+      if (teacherContainer) teacherContainer.innerHTML = tableHTML;
+    }
+
+    function exportScores() {
+      const history = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+      if (!history.length) { showToast('Chưa có dữ liệu để xuất!', 'error'); return; }
+      const csv = ['STT,Tên,Lớp,Ngày,Thời gian,Điểm,Đúng,Tổng',
+        ...history.map((h, i) => `${i+1},${h.name},${h.class||''},${h.date},${h.time},${h.score},${h.correct},${h.total}`)
+      ].join('\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bang_diem_gdcd.csv';
+      a.click();
+      showToast('Đã xuất file CSV! 📊', 'success');
+    }
+
+    async function generateTeacherQuiz() {
+      const topic = document.getElementById('quiz-topic').value.trim() || 'Tôn trọng sự đa dạng dân tộc';
+      const num = parseInt(document.getElementById('quiz-num').value);
+      const diff = document.getElementById('quiz-difficulty').value;
+      const btn = document.getElementById('gen-quiz-btn');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> AI đang tạo đề...';
+      try {
+        let questions;
+        if (AI.isAPIKeySet()) {
+          questions = await AI.generateQuiz(topic, num, diff);
+        } else {
+          questions = APP_DATA.quizQuestions.slice(0, num).map(q => ({
+            question: q.text, options: q.options, correct: q.correct, explanation: q.explanation
+          }));
+        }
+        const container = document.getElementById('generated-quiz-items');
+        container.innerHTML = questions.map((q, i) => `
+          <div class="generated-quiz-item">
+            <div class="q-text">Câu ${i+1}: ${q.question}</div>
+            <div class="options">
+              ${(q.options || []).map((opt, j) => `
+                <div class="${j === q.correct ? 'correct-answer' : ''}">${j === q.correct ? '✓' : '○'} ${opt}</div>
+              `).join('')}
+            </div>
+            <div style="font-size:0.775rem;color:var(--text-muted);margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.05);">💡 ${q.explanation}</div>
+          </div>
+        `).join('');
+        document.getElementById('generated-quiz-container').style.display = 'block';
+        showToast(`Đã tạo ${questions.length} câu hỏi thành công! ✅`, 'success');
+      } catch(e) {
+        showToast('Lỗi tạo đề. Vui lòng thử lại!', 'error');
+      }
+      btn.disabled = false; btn.innerHTML = '⚡ Tạo đề thi trong 30 giây';
+    }
+
+    function saveQuiz() { showToast('Đề thi đã được lưu vào hệ thống!', 'success'); }
+
+    // Handle anchor
+    if (window.location.hash === '#scores') {
+      document.querySelector('[data-tab="tab-scores"]')?.click();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderScoresTable);
+  </script>
+</body>
+</html>

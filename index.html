@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDCD Toàn Cầu – Tôn trọng sự đa dạng dân tộc</title>
+  <meta name="description" content="Nền tảng học tập Giáo dục Công dân Toàn cầu lớp 8 – Tôn trọng sự đa dạng của các dân tộc. Tích hợp AI, khám phá văn hóa thế giới.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ---- HOME-SPECIFIC ---- */
+    .feature-num {
+      font-size: 3rem;
+      font-weight: 900;
+      font-family: 'Nunito', sans-serif;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .nav-pill {
+      background: rgba(0,212,184,0.08);
+      border: 1px solid rgba(0,212,184,0.15);
+      border-radius: var(--radius-xl);
+      padding: 0.4rem;
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .nav-pill a {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-fast);
+    }
+    .nav-pill a:hover {
+      background: rgba(0,212,184,0.12);
+      color: var(--teal);
+    }
+    .quote-box {
+      background: rgba(0,212,184,0.06);
+      border-left: 4px solid var(--teal);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+    }
+    .quote-box p { font-size: 1rem; font-style: italic; color: var(--text-secondary); margin-bottom: 0.5rem; }
+    .quote-box cite { font-size: 0.8rem; color: var(--teal); font-style: normal; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon">🌏</div>
+      <span>GDCD Toàn Cầu</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Trang chủ</a></li>
+      <li><a href="pages/intro.html">Giới thiệu</a></li>
+      <li><a href="pages/cultures.html">Bản đồ văn hóa</a></li>
+      <li><a href="pages/activities.html">Hoạt động AI</a></li>
+      <li><a href="pages/assessment.html">Kiểm tra</a></li>
+      <li><a href="pages/study-guide.html">Ôn tập</a></li>
+      <li><a href="pages/discussion.html">Thảo luận</a></li>
+    </ul>
+    <button class="nav-role-badge student" id="role-badge" onclick="showRoleModal()">👤 Chọn vai trò</button>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">🌍 Giáo dục Công dân Toàn cầu – GDCD lớp 8</div>
+      <h1>
+        Khám phá thế giới qua<br>
+        <span class="gradient-text">Sự đa dạng dân tộc</span>
+      </h1>
+      <p>Nền tảng học tập tích hợp AI dành cho học sinh & giáo viên — Tìm hiểu văn hóa 5 châu, rèn luyện phẩm chất công dân toàn cầu.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-lg" onclick="showRoleModal()">🚀 Bắt đầu học ngay</button>
+        <a href="pages/lesson-plan.html" class="btn btn-outline btn-lg">📋 Xem giáo án</a>
+      </div>
+      <div class="globe-container" id="globe-container"></div>
+    </section>
+
+    <!-- STATS ROW -->
+    <section class="section-sm">
+      <div class="grid-4">
+        <div class="stat-card" style="animation:fadeInUp 0.5s ease 0.1s both;">
+          <div class="stat-value" id="cnt-nations">24</div>
+          <div class="stat-label">🌍 Nền văn hóa khám phá</div>
+        </div>
+        <div class="stat-card" style="animation:fadeInUp 0.5s ease 0.2s both;">
+          <div class="stat-value">15</div>
+          <div class="stat-label">📝 Câu hỏi ôn tập</div>
+        </div>
+        <div class="stat-card" style="animation:fadeInUp 0.5s ease 0.3s both;">
+          <div class="stat-value">4</div>
+          <div class="stat-label">📖 Tiết học (Giáo án)</div>
+        </div>
+        <div class="stat-card" style="animation:fadeInUp 0.5s ease 0.4s both;">
+          <div class="stat-value">🤖</div>
+          <div class="stat-label">AI Gemini tích hợp</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK NAV -->
+    <section class="section-sm" style="padding-top:0;">
+      <div class="section-header">
+        <div class="tag mb-2">Điều hướng nhanh</div>
+        <h2>Bạn muốn <span class="gradient-text">làm gì hôm nay</span>?</h2>
+      </div>
+      <div class="nav-pill">
+        <a href="pages/intro.html">📖 Giới thiệu GDCD</a>
+        <a href="pages/objectives.html">🎯 Mục tiêu chủ đề</a>
+        <a href="pages/lesson-plan.html">📋 Kế hoạch bài dạy</a>
+        <a href="pages/cultures.html">🗺️ Bản đồ văn hóa</a>
+        <a href="pages/activities.html">🤖 Hoạt động AI</a>
+        <a href="pages/assessment.html">✅ Kiểm tra & Đánh giá</a>
+        <a href="pages/study-guide.html">📚 Ôn tập & Flashcard</a>
+        <a href="pages/discussion.html">💬 Thảo luận</a>
+      </div>
+    </section>
+
+    <!-- MAIN FEATURES -->
+    <section class="section">
+      <div class="section-header">
+        <div class="tag mb-2">Tính năng nổi bật</div>
+        <h2><span class="gradient-text">6 phân hệ</span> học tập tích hợp</h2>
+        <p>Từ lý thuyết đến thực hành, từ khám phá văn hóa đến đánh giá AI — tất cả trong một nền tảng</p>
+      </div>
+      <div class="grid-3">
+        <a href="pages/intro.html" class="card" style="text-decoration:none;animation:fadeInUp 0.5s ease 0.1s both;">
+          <div class="card-icon teal">📖</div>
+          <h3>Giới thiệu môn GDCD</h3>
+          <p>Tổng quan môn Giáo dục Công dân lớp 8. Định nghĩa công dân toàn cầu và ý nghĩa của chủ đề đa dạng dân tộc.</p>
+          <div style="margin-top:1rem;color:var(--teal);font-size:0.8rem;font-weight:700;">Khám phá →</div>
+        </a>
+        <a href="pages/objectives.html" class="card" style="text-decoration:none;animation:fadeInUp 0.5s ease 0.15s both;">
+          <div class="card-icon purple">🎯</div>
+          <h3>Mục tiêu chủ đề</h3>
+          <p>Chuẩn đầu ra kiến thức, kỹ năng và thái độ theo Chương trình GDPT 2018. Sơ đồ tư duy trực quan.</p>
+          <div style="margin-top:1rem;color:var(--purple-light);font-size:0.8rem;font-weight:700;">Xem mục tiêu →</div>
+        </a>
+        <a href="pages/lesson-plan.html" class="card" style="text-decoration:none;animation:fadeInUp 0.5s ease 0.2s both;">
+          <div class="card-icon gold">📋</div>
+          <h3>Kế hoạch bài dạy</h3>
+          <p>Giáo án đầy đủ 4 tiết, tích hợp GDCD toàn cầu. GV có thể in trực tiếp từ trình duyệt.</p>
+          <div style="margin-top:1rem;color:var(--gold);font-size:0.8rem;font-weight:700;">Xem giáo án →</div>
+        </a>
+        <a href="pages/cultures.html" class="card" style="text-decoration:none;animation:fadeInUp 0.5s ease 0.25s both;">
+          <div class="card-icon blue">🗺️</div>
+          <h3>Bản đồ Văn hóa</h3>
+          <p>Thư viện 12+ nền văn hóa thế giới. Khám phá điều kiện tự nhiên, lịch sử, phong tục, ẩm thực mỗi dân tộc.</p>
+          <div style="margin-top:1rem;color:var(--blue);font-size:0.8rem;font-weight:700;">Khám phá →</div>
+        </a>
+        <a href="pages/activities.html" class="card" style="text-decoration:none;animation:fadeInUp 0.5s ease 0.3s both;">
+          <div class="card-icon rose">🤖</div>
+          <h3>Hoạt động AI</h3>
+          <p><strong>AI Roleplay:</strong> Chat với người bạn từ 8 nền văn hóa. <strong>AI Tình huống:</strong> Xử lý tình huống và nhận feedback thông minh.</p>
+          <div style="margin-top:1rem;color:var(--rose);font-size:0.8rem;font-weight:700;">Trải nghiệm AI →</div>
+        </a>
+        <a href="pages/assessment.html" class="card" style="text-decoration:none;animation:fadeInUp 0.5s ease 0.35s both;">
+          <div class="card-icon teal">✅</div>
+          <h3>Kiểm tra & Đánh giá</h3>
+          <p>Trắc nghiệm tự động tính điểm. AI chấm tự luận tức thì. GV tạo đề thi bằng AI trong 30 giây.</p>
+          <div style="margin-top:1rem;color:var(--teal);font-size:0.8rem;font-weight:700;">Làm bài →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- AI HIGHLIGHT -->
+    <section class="section" style="padding-top:0;">
+      <div style="background:linear-gradient(135deg, rgba(124,58,237,0.15), rgba(0,212,184,0.1));border:1px solid rgba(124,58,237,0.25);border-radius:var(--radius-xl);padding:3rem;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(0,212,184,0.15),transparent);border-radius:50%;"></div>
+        <div class="grid-2" style="align-items:center;gap:3rem;">
+          <div>
+            <div class="tag purple mb-3">🤖 Tích hợp AI Gemini</div>
+            <h2 style="font-size:2rem;margin-bottom:1rem;">Học tập thông minh với <span class="gradient-text">trợ lý AI</span></h2>
+            <p style="color:var(--text-secondary);margin-bottom:1.5rem;line-height:1.7;">
+              Không chỉ đọc sách — hãy <strong style="color:var(--text-primary);">nói chuyện</strong> với người bạn AI từ Nhật Bản, Kenya hay Mexico. 
+              Nhận <strong style="color:var(--text-primary);">phản hồi tức thì</strong> khi xử lý tình huống văn hóa thực tế.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem;">
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.9rem;">
+                <span style="width:24px;height:24px;background:rgba(0,212,184,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">✓</span>
+                <span>AI Roleplay — Chat với người bạn từ 8 nền văn hóa</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.9rem;">
+                <span style="width:24px;height:24px;background:rgba(0,212,184,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">✓</span>
+                <span>AI Tình huống — Tự sinh tình huống, tự chấm câu trả lời</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.9rem;">
+                <span style="width:24px;height:24px;background:rgba(0,212,184,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">✓</span>
+                <span>AI Tạo đề — GV tạo 10 câu trắc nghiệm trong 30 giây</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:0.9rem;">
+                <span style="width:24px;height:24px;background:rgba(0,212,184,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">✓</span>
+                <span>AI Chấm tự luận — Nhận xét chi tiết, có điểm số</span>
+              </div>
+            </div>
+            <a href="pages/activities.html" class="btn btn-primary">🚀 Thử ngay hoạt động AI</a>
+          </div>
+          <div style="text-align:center;">
+            <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;font-size:0.85rem;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);">
+                <span style="width:36px;height:36px;background:var(--grad-brand);border-radius:50%;display:flex;align-items:center;justify-content:center;">🇯🇵</span>
+                <div style="text-align:left;"><strong>Hana</strong> – Học sinh Nhật Bản<br><span style="color:var(--teal);font-size:0.7rem;">● Đang trực tuyến</span></div>
+              </div>
+              <div style="background:rgba(0,212,184,0.08);border:1px solid rgba(0,212,184,0.15);border-radius:16px;border-bottom-left-radius:4px;padding:0.75rem;text-align:left;margin-bottom:0.75rem;color:var(--text-secondary);">
+                Xin chào! Arigatou gozaimasu! 😊 Bạn muốn tìm hiểu gì về Nhật Bản?
+              </div>
+              <div style="background:var(--purple);border-radius:16px;border-bottom-right-radius:4px;padding:0.75rem;text-align:right;margin-bottom:0.75rem;color:white;margin-left:2rem;">
+                Ở Nhật người ta ăn gì vào buổi sáng ạ?
+              </div>
+              <div style="background:rgba(0,212,184,0.08);border:1px solid rgba(0,212,184,0.15);border-radius:16px;border-bottom-left-radius:4px;padding:0.75rem;text-align:left;color:var(--text-secondary);">
+                Bữa sáng Nhật thường có cơm (gohan), miso soup, cá nướng và dưa muối (tsukemono)! Rất khác với bánh mì của các bạn nhỉ? 🍱
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="section-sm" style="max-width:800px;margin:0 auto;">
+      <div class="quote-box">
+        <p>"Sự đa dạng là điều làm cho thế giới đẹp. Đó là lý do tại sao chúng ta cần giáo dục về sự tôn trọng — không phải chấp nhận — mà là thực sự trân trọng sự khác biệt."</p>
+        <cite>— UNESCO, Tuyên ngôn về Đa dạng Văn hóa, 2001</cite>
+      </div>
+
+      <!-- CULTURE PREVIEW -->
+      <div class="section-header mt-4">
+        <h2>Khám phá <span class="gradient-text">văn hóa nổi bật</span></h2>
+        <p>Một vài nền văn hóa đang chờ bạn khám phá</p>
+      </div>
+      <div class="grid-3" id="culture-preview"></div>
+      <div class="text-center mt-3">
+        <a href="pages/cultures.html" class="btn btn-outline">🗺️ Xem tất cả 12+ nền văn hóa</a>
+      </div>
+    </section>
+
+    <!-- GAMIFICATION / XP -->
+    <section class="section">
+      <div style="background:linear-gradient(135deg, rgba(251,191,36,0.1), rgba(244,63,94,0.08));border:1px solid rgba(251,191,36,0.2);border-radius:var(--radius-xl);padding:3rem;text-align:center;">
+        <div class="tag gold mb-3">🏆 Gamification</div>
+        <h2 style="margin-bottom:1rem;">Tích lũy <span class="gradient-text-gold">XP & Huy hiệu</span></h2>
+        <p style="color:var(--text-secondary);max-width:500px;margin:0 auto 2rem;">Mỗi hoạt động bạn hoàn thành đều mang lại điểm kinh nghiệm (XP). Hãy thu thập huy hiệu và leo lên bảng xếp hạng!</p>
+        <div class="grid-4" style="max-width:600px;margin:0 auto 2rem;">
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem;">🌱</div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--teal);">Người mới</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);">0-100 XP</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem;">🌍</div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--blue);">Nhà thám hiểm</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);">100-300 XP</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem;">🏛️</div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--purple-light);">Học giả</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);">300-600 XP</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem;">🌟</div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--gold);">Công dân Toàn cầu</div>
+            <div style="font-size:0.7rem;color:var(--text-muted);">600+ XP</div>
+          </div>
+        </div>
+        <div id="user-xp-display" style="max-width:400px;margin:0 auto;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <span style="font-size:0.85rem;font-weight:700;">XP của bạn: <span id="xp-display" style="color:var(--gold);">0</span> XP</span>
+            <span style="font-size:0.75rem;color:var(--text-muted);">🌱 Người mới</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="xp-progress" style="width:0%"></div></div>
+        </div>
+        <div style="margin-top:2rem;">
+          <a href="pages/study-guide.html" class="btn btn-gold">🏆 Xem bảng xếp hạng</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FOR TEACHERS -->
+    <section class="section-sm" id="teacher-section">
+      <div class="grid-2" style="gap:2rem;align-items:center;">
+        <div>
+          <div class="tag gold mb-3">👩‍🏫 Dành cho Giáo viên</div>
+          <h2 style="margin-bottom:1rem;">Công cụ <span class="gradient-text-gold">hỗ trợ giảng dạy</span> mạnh mẽ</h2>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.5rem;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:0.9rem;">
+              <span style="width:24px;height:24px;background:rgba(251,191,36,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">⚡</span>
+              <span>Tạo đề thi AI trong 30 giây — chọn chủ đề và số câu</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:0.9rem;">
+              <span style="width:24px;height:24px;background:rgba(251,191,36,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">📊</span>
+              <span>Xem điểm số học sinh — bảng điểm tự động</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:0.9rem;">
+              <span style="width:24px;height:24px;background:rgba(251,191,36,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">💬</span>
+              <span>Tương tác với học sinh qua Forum thảo luận</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:0.9rem;">
+              <span style="width:24px;height:24px;background:rgba(251,191,36,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">🖨️</span>
+              <span>In giáo án trực tiếp từ trình duyệt (PDF)</span>
+            </div>
+          </div>
+          <button class="btn btn-gold" onclick="showRoleModal()">👩‍🏫 Đăng nhập với vai trò GV</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <a href="pages/assessment.html" class="card" style="text-decoration:none;text-align:center;padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">🤖</div>
+            <div style="font-size:0.85rem;font-weight:700;">AI tạo đề</div>
+          </a>
+          <a href="pages/assessment.html#scores" class="card" style="text-decoration:none;text-align:center;padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">📊</div>
+            <div style="font-size:0.85rem;font-weight:700;">Bảng điểm</div>
+          </a>
+          <a href="pages/lesson-plan.html" class="card" style="text-decoration:none;text-align:center;padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">📋</div>
+            <div style="font-size:0.85rem;font-weight:700;">Giáo án</div>
+          </a>
+          <a href="pages/discussion.html" class="card" style="text-decoration:none;text-align:center;padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">💬</div>
+            <div style="font-size:0.85rem;font-weight:700;">Forum</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>🌏 <strong>GDCD Toàn Cầu</strong> — Nền tảng học tập "Tôn trọng sự đa dạng dân tộc" – GDCD lớp 8</p>
+    <p style="margin-top:0.5rem;">Tích hợp <a href="#">Google Gemini AI</a> • Thiết kế cho học sinh lớp 8 Việt Nam 🇻🇳</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render culture preview
+    function renderCulturePreview() {
+      const container = document.getElementById('culture-preview');
+      if (!container) return;
+      const featured = APP_DATA.cultures.slice(0, 3);
+      container.innerHTML = featured.map(c => `
+        <a href="pages/cultures.html?culture=${c.id}" class="culture-card" style="text-decoration:none;">
+          <div class="culture-card-img" style="background:${c.bg};display:flex;align-items:center;justify-content:center;font-size:4rem;">
+            ${c.flag}
+            <span class="culture-card-flag" style="position:static;font-size:4rem;filter:none;">${''}</span>
+          </div>
+          <div class="culture-card-body">
+            <div class="continent-badge">${c.continent}</div>
+            <h3>${c.name}</h3>
+            <p>${c.keywords.slice(0,3).join(' • ')}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // XP progress
+    function updateXPDisplay() {
+      const xp = AppState.getXP();
+      document.getElementById('xp-display').textContent = xp;
+      const maxXP = 600;
+      const pct = Math.min(xp / maxXP * 100, 100);
+      document.getElementById('xp-progress').style.width = pct + '%';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCulturePreview();
+      updateXPDisplay();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mục tiêu chủ đề – GDCD Toàn Cầu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .objective-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; position:relative; overflow:hidden; }
+    .objective-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+    .objective-card.knowledge::before { background:var(--grad-brand); }
+    .objective-card.skills::before { background:var(--grad-gold); }
+    .objective-card.attitude::before { background:var(--grad-rose); }
+    .objective-list { list-style:none; display:flex; flex-direction:column; gap:0.6rem; margin-top:1rem; }
+    .objective-list li { display:flex; align-items:flex-start; gap:10px; font-size:0.875rem; color:var(--text-secondary); line-height:1.6; }
+    .objective-list li::before { content:'✓'; color:var(--teal); font-weight:900; flex-shrink:0; margin-top:1px; }
+    .mindmap-node { display:inline-flex; align-items:center; gap:6px; padding:0.5rem 1rem; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-full); font-size:0.8rem; font-weight:600; white-space:nowrap; }
+    .standard-row { display:flex; gap:1rem; padding:0.875rem 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.875rem; align-items:flex-start; }
+    .standard-code { color:var(--teal); font-weight:700; font-size:0.8rem; min-width:100px; flex-shrink:0; }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <nav class="navbar">
+    <a href="../index.html" class="nav-brand"><div class="brand-icon">🌏</div><span>GDCD Toàn Cầu</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="intro.html">Giới thiệu</a></li>
+      <li><a href="cultures.html">Bản đồ văn hóa</a></li>
+      <li><a href="activities.html">Hoạt động AI</a></li>
+      <li><a href="assessment.html">Kiểm tra</a></li>
+      <li><a href="study-guide.html">Ôn tập</a></li>
+      <li><a href="discussion.html">Thảo luận</a></li>
+    </ul>
+    <button class="nav-role-badge student" id="role-badge" onclick="showRoleModal()">👤 Tôi</button>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span><span>Mục tiêu chủ đề</span></div>
+      <div class="tag purple mb-2">🎯 Phân hệ 2</div>
+      <h1>Mục tiêu <span class="gradient-text">chủ đề</span></h1>
+      <p>Chuẩn đầu ra kiến thức, kỹ năng và thái độ của chủ đề "Tôn trọng sự đa dạng của các dân tộc" – GDCD lớp 8 tích hợp GCED.</p>
+    </div>
+
+    <section class="section">
+      <!-- 3 OBJECTIVE CARDS -->
+      <div class="grid-3" style="margin-bottom:3rem;">
+        <div class="objective-card knowledge">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+            <span style="font-size:1.5rem;">🧠</span>
+            <h3 style="font-size:1.1rem;color:var(--teal);">Kiến thức</h3>
+          </div>
+          <ul class="objective-list">
+            <li>Nêu được khái niệm về sự đa dạng dân tộc trên thế giới và tại Việt Nam</li>
+            <li>Trình bày được các biểu hiện đa dạng văn hóa: ngôn ngữ, tôn giáo, phong tục, nghệ thuật</li>
+            <li>Giải thích được tầm quan trọng của việc tôn trọng đa dạng trong bối cảnh hội nhập</li>
+            <li>Nhận biết được khái niệm Công dân Toàn cầu (GCED) và mối liên hệ với môn GDCD</li>
+          </ul>
+        </div>
+        <div class="objective-card skills">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+            <span style="font-size:1.5rem;">⚡</span>
+            <h3 style="font-size:1.1rem;color:var(--gold);">Kỹ năng</h3>
+          </div>
+          <ul class="objective-list">
+            <li>Nhận biết và phân biệt hành vi tôn trọng / không tôn trọng đa dạng văn hóa</li>
+            <li>Xử lý tình huống thực tiễn liên quan đến sự khác biệt văn hóa một cách phù hợp</li>
+            <li>Sử dụng công cụ AI để tìm hiểu về các nền văn hóa khác nhau trên thế giới</li>
+            <li>Trình bày quan điểm cá nhân về vấn đề đa dạng văn hóa một cách rõ ràng, có lập luận</li>
+          </ul>
+        </div>
+        <div class="objective-card attitude">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+            <span style="font-size:1.5rem;">❤️</span>
+            <h3 style="font-size:1.1rem;color:var(--rose);">Thái độ</h3>
+          </div>
+          <ul class="objective-list">
+            <li>Có thái độ tôn trọng, cởi mở và tò mò tích cực với sự khác biệt văn hóa</li>
+            <li>Phê phán các hành vi kỳ thị, phân biệt chủng tộc và áp đặt văn hóa</li>
+            <li>Tự hào về bản sắc văn hóa Việt Nam trong bối cảnh toàn cầu hóa</li>
+            <li>Có ý thức trách nhiệm đóng góp xây dựng cộng đồng tôn trọng sự đa dạng</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CHUẨN ĐẦU RA -->
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2rem;margin-bottom:3rem;">
+        <h2 style="margin-bottom:1.5rem;font-size:1.3rem;display:flex;align-items:center;gap:10px;">
+          <span style="width:40px;height:40px;background:var(--grad-brand);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;">📋</span>
+          Chuẩn đầu ra theo Chương trình GDPT 2018
+        </h2>
+        <div class="standard-row">
+          <div class="standard-code">GDCD 8.1.1</div>
+          <div style="color:var(--text-secondary);">Nhận biết được sự đa dạng của các dân tộc trên thế giới thể hiện qua ngôn ngữ, phong tục, tập quán, văn hóa, tôn giáo.</div>
+        </div>
+        <div class="standard-row">
+          <div class="standard-code">GDCD 8.1.2</div>
+          <div style="color:var(--text-secondary);">Trình bày được ý nghĩa của việc tôn trọng sự đa dạng của các dân tộc đối với cá nhân, cộng đồng và thế giới.</div>
+        </div>
+        <div class="standard-row">
+          <div class="standard-code">GDCD 8.1.3</div>
+          <div style="color:var(--text-secondary);">Đánh giá được những hành vi thể hiện sự tôn trọng hoặc thiếu tôn trọng đối với sự đa dạng của các dân tộc.</div>
+        </div>
+        <div class="standard-row" style="border:none;">
+          <div class="standard-code">GCED 4.7</div>
+          <div style="color:var(--teal);">Liên hệ với Mục tiêu Phát triển Bền vững SDG 4.7: Giáo dục vì sự phát triển bền vững và quyền công dân toàn cầu.</div>
+        </div>
+      </div>
+
+      <!-- MINDMAP -->
+      <div class="section-header">
+        <h2>Sơ đồ tư duy <span class="gradient-text">chủ đề</span></h2>
+        <p>Tổng quan cấu trúc kiến thức của toàn bộ chủ đề</p>
+      </div>
+      <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-xl);padding:3rem;text-align:center;overflow-x:auto;">
+        <!-- Central Node -->
+        <div style="display:flex;justify-content:center;margin-bottom:2rem;">
+          <div style="background:var(--grad-brand);padding:1rem 2rem;border-radius:var(--radius-xl);font-weight:900;font-size:1.1rem;color:white;box-shadow:0 0 40px rgba(0,212,184,0.3);">
+            🌍 Tôn trọng sự đa dạng dân tộc
+          </div>
+        </div>
+        <!-- Level 1 -->
+        <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+            <div style="width:2px;height:30px;background:rgba(0,212,184,0.4);"></div>
+            <div class="mindmap-node" style="border-color:rgba(0,212,184,0.4);color:var(--teal);">🧠 Khái niệm</div>
+            <div style="width:2px;height:20px;background:rgba(0,212,184,0.2);"></div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <div class="mindmap-node" style="font-size:0.72rem;">Đa dạng văn hóa</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">Công dân toàn cầu</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">54 dân tộc VN</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+            <div style="width:2px;height:30px;background:rgba(251,191,36,0.4);"></div>
+            <div class="mindmap-node" style="border-color:rgba(251,191,36,0.4);color:var(--gold);">📌 Biểu hiện</div>
+            <div style="width:2px;height:20px;background:rgba(251,191,36,0.2);"></div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <div class="mindmap-node" style="font-size:0.72rem;">Ngôn ngữ</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">Tôn giáo</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">Phong tục - Lễ hội</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">Ẩm thực - Trang phục</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+            <div style="width:2px;height:30px;background:rgba(124,58,237,0.4);"></div>
+            <div class="mindmap-node" style="border-color:rgba(124,58,237,0.4);color:var(--purple-light);">💡 Ý nghĩa</div>
+            <div style="width:2px;height:20px;background:rgba(124,58,237,0.2);"></div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <div class="mindmap-node" style="font-size:0.72rem;">Quyền con người</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">Hòa bình thế giới</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">Phát triển bền vững</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+            <div style="width:2px;height:30px;background:rgba(244,63,94,0.4);"></div>
+            <div class="mindmap-node" style="border-color:rgba(244,63,94,0.4);color:var(--rose);">✅ Hành động</div>
+            <div style="width:2px;height:20px;background:rgba(244,63,94,0.2);"></div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+              <div class="mindmap-node" style="font-size:0.72rem;">Học hỏi văn hóa khác</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">Chống kỳ thị</div>
+              <div class="mindmap-node" style="font-size:0.72rem;">Bảo tồn bản sắc</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="text-align:center;margin-top:3rem;">
+        <h2 style="margin-bottom:1rem;">Tiếp theo <span class="gradient-text">bạn muốn làm gì?</span></h2>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="lesson-plan.html" class="btn btn-primary">📋 Xem kế hoạch bài dạy</a>
+          <a href="cultures.html" class="btn btn-outline">🗺️ Khám phá bản đồ văn hóa</a>
+          <a href="activities.html" class="btn btn-ghost">🤖 Thử hoạt động AI</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer"><p>🌏 <strong>GDCD Toàn Cầu</strong> — Mục tiêu chủ đề 🎯</p></footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

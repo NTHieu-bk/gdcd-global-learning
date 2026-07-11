@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản đồ Văn hóa Thế giới – GDCD Toàn Cầu</title>
+  <meta name="description" content="Khám phá 12+ nền văn hóa thế giới – điều kiện tự nhiên, lịch sử, phong tục, ẩm thực của các dân tộc">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .filter-bar { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .filter-btn { padding:0.5rem 1.1rem; border-radius:var(--radius-full); font-size:0.8rem; font-weight:700; border:1px solid var(--border); background:var(--bg-card); color:var(--text-secondary); cursor:pointer; transition:var(--transition-fast); }
+    .filter-btn:hover, .filter-btn.active { background:rgba(0,212,184,0.12); color:var(--teal); border-color:rgba(0,212,184,0.35); }
+    .cultures-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:1.25rem; }
+    .culture-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    @media(max-width:600px){.culture-detail-grid{grid-template-columns:1fr;}}
+    .detail-item { background:rgba(255,255,255,0.04); border-radius:var(--radius-sm); padding:0.75rem; }
+    .detail-label { font-size:0.7rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.25rem; }
+    .detail-value { font-size:0.85rem; color:var(--text-primary); }
+    .highlight-tag { display:inline-flex; align-items:center; gap:4px; padding:0.25rem 0.65rem; border-radius:var(--radius-full); font-size:0.75rem; background:rgba(0,212,184,0.1); color:var(--teal); border:1px solid rgba(0,212,184,0.2); margin:0.2rem; }
+    .keyword-tag { display:inline-flex; padding:0.2rem 0.6rem; border-radius:var(--radius-full); font-size:0.7rem; background:rgba(124,58,237,0.12); color:var(--purple-light); border:1px solid rgba(124,58,237,0.2); margin:0.15rem; }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <nav class="navbar">
+    <a href="../index.html" class="nav-brand"><div class="brand-icon">🌏</div><span>GDCD Toàn Cầu</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="intro.html">Giới thiệu</a></li>
+      <li><a href="cultures.html" class="active">Bản đồ văn hóa</a></li>
+      <li><a href="activities.html">Hoạt động AI</a></li>
+      <li><a href="assessment.html">Kiểm tra</a></li>
+      <li><a href="study-guide.html">Ôn tập</a></li>
+      <li><a href="discussion.html">Thảo luận</a></li>
+    </ul>
+    <button class="nav-role-badge student" id="role-badge" onclick="showRoleModal()">👤 Tôi</button>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span><span>Bản đồ Văn hóa</span></div>
+      <div class="tag blue mb-2">🗺️ Thư viện Văn hóa</div>
+      <h1>Bản đồ <span class="gradient-text">Văn hóa Thế giới</span></h1>
+      <p>Khám phá sự đa dạng phong phú của các dân tộc và nền văn hóa trên khắp 5 châu lục. Click vào thẻ để xem chi tiết!</p>
+    </div>
+
+    <section class="section">
+      <!-- FILTER -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all" onclick="filterCultures('all', this)">🌍 Tất cả</button>
+        <button class="filter-btn" data-filter="Châu Á" onclick="filterCultures('Châu Á', this)">🏯 Châu Á</button>
+        <button class="filter-btn" data-filter="Châu Phi" onclick="filterCultures('Châu Phi', this)">🌍 Châu Phi</button>
+        <button class="filter-btn" data-filter="Nam Mỹ" onclick="filterCultures('Nam Mỹ', this)">🌎 Nam Mỹ</button>
+        <button class="filter-btn" data-filter="Bắc Mỹ" onclick="filterCultures('Bắc Mỹ', this)">🏔️ Bắc Mỹ</button>
+        <button class="filter-btn" data-filter="Châu Âu" onclick="filterCultures('Châu Âu', this)">🏰 Châu Âu</button>
+      </div>
+
+      <!-- SEARCH -->
+      <div style="position:relative;max-width:400px;margin-bottom:2rem;">
+        <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);">🔍</span>
+        <input type="text" id="culture-search" class="form-input" placeholder="Tìm kiếm quốc gia, nền văn hóa..." style="padding-left:2.5rem;" oninput="searchCultures(this.value)">
+      </div>
+
+      <div class="cultures-grid" id="cultures-grid"></div>
+    </section>
+  </div>
+
+  <!-- CULTURE DETAIL MODAL -->
+  <div class="modal-overlay" id="culture-modal">
+    <div class="modal" style="max-width:750px;">
+      <div class="modal-header" id="modal-culture-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="modal-flag" style="font-size:2.5rem;"></span>
+          <div>
+            <h3 id="modal-name" style="margin:0;"></h3>
+            <span id="modal-continent" class="tag" style="font-size:0.7rem;"></span>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer"><p>🌏 <strong>GDCD Toàn Cầu</strong> — Bản đồ văn hóa thế giới 🇻🇳</p></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    let allCultures = [];
+    let currentFilter = 'all';
+
+    function renderCultures(cultures) {
+      const grid = document.getElementById('cultures-grid');
+      if (!cultures.length) {
+        grid.innerHTML = '<div class="text-center text-muted" style="padding:3rem;grid-column:1/-1;">Không tìm thấy nền văn hóa nào phù hợp.</div>';
+        return;
+      }
+      grid.innerHTML = cultures.map(c => `
+        <div class="culture-card" onclick="openCulture('${c.id}')" style="animation:fadeInUp 0.4s ease;">
+          <div class="culture-card-img" style="background:${c.bg || '#1a1a2e'};display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4));">${c.flag}</span>
+          </div>
+          <div class="culture-card-body">
+            <div class="continent-badge">${c.continent}</div>
+            <h3>${c.name}</h3>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin:0.25rem 0 0.5rem;">🗣️ ${c.language.split(',')[0]}</p>
+            <div>${c.keywords.slice(0,3).map(k=>`<span class="keyword-tag">${k}</span>`).join('')}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCultures(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const searchVal = document.getElementById('culture-search').value.toLowerCase();
+      applyFilters(searchVal, filter);
+    }
+
+    function searchCultures(val) {
+      applyFilters(val.toLowerCase(), currentFilter);
+    }
+
+    function applyFilters(search, continent) {
+      let filtered = allCultures;
+      if (continent !== 'all') filtered = filtered.filter(c => c.continent === continent);
+      if (search) filtered = filtered.filter(c =>
+        c.name.toLowerCase().includes(search) ||
+        c.keywords.some(k => k.toLowerCase().includes(search)) ||
+        c.continent.toLowerCase().includes(search)
+      );
+      renderCultures(filtered);
+    }
+
+    function openCulture(id) {
+      const c = allCultures.find(c => c.id === id);
+      if (!c) return;
+      document.getElementById('modal-flag').textContent = c.flag;
+      document.getElementById('modal-name').textContent = c.name;
+      document.getElementById('modal-continent').textContent = c.continent;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="culture-detail-grid">
+          <div class="detail-item"><div class="detail-label">🗣️ Ngôn ngữ</div><div class="detail-value">${c.language}</div></div>
+          <div class="detail-item"><div class="detail-label">🙏 Tôn giáo</div><div class="detail-value">${c.religion}</div></div>
+          <div class="detail-item"><div class="detail-label">👥 Dân số</div><div class="detail-value">${c.population}</div></div>
+          <div class="detail-item"><div class="detail-label">🌡️ Khí hậu</div><div class="detail-value">${c.climate}</div></div>
+          <div class="detail-item"><div class="detail-label">🏛️ Thủ đô</div><div class="detail-value">${c.capital}</div></div>
+          <div class="detail-item"><div class="detail-label">👤 Chủng tộc</div><div class="detail-value">${c.race}</div></div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <h4 style="font-size:0.9rem;color:var(--teal);margin-bottom:0.5rem;">📜 Lịch sử hình thành</h4>
+          <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7;">${c.history}</p>
+        </div>
+        <div class="grid-2" style="gap:1rem;margin-bottom:1rem;">
+          <div class="detail-item">
+            <div class="detail-label">🍜 Ẩm thực đặc trưng</div>
+            <div class="detail-value" style="font-size:0.85rem;margin-top:0.25rem;">${c.food}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">👘 Trang phục truyền thống</div>
+            <div class="detail-value" style="font-size:0.85rem;margin-top:0.25rem;">${c.clothing}</div>
+          </div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <h4 style="font-size:0.9rem;color:var(--gold);margin-bottom:0.5rem;">🎉 Phong tục & Lễ hội</h4>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">${c.customs}</p>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <h4 style="font-size:0.9rem;color:var(--text-primary);margin-bottom:0.5rem;">⭐ Điểm nổi bật</h4>
+          <div>${c.highlights.map(h=>`<span class="highlight-tag">✦ ${h}</span>`).join('')}</div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(0,212,184,0.08),rgba(124,58,237,0.06));border:1px solid rgba(0,212,184,0.2);border-radius:var(--radius-md);padding:1rem;">
+          <h4 style="font-size:0.875rem;color:var(--teal);margin-bottom:0.5rem;">💡 Bài học về sự đa dạng</h4>
+          <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.6;margin:0;">${c.insight}</p>
+        </div>
+        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href="activities.html?persona=${c.id}" class="btn btn-primary btn-sm">🤖 Chat với người bạn ${c.flag}</a>
+          <button class="btn btn-ghost btn-sm" onclick="closeModal()">← Quay lại</button>
+        </div>
+      `;
+      document.getElementById('culture-modal').classList.add('open');
+      AppState.addXP(5); // XP for exploring
+    }
+
+    function closeModal() {
+      document.getElementById('culture-modal').classList.remove('open');
+    }
+
+    // Click outside to close
+    document.getElementById('culture-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Handle URL param
+    function handleURLParam() {
+      const params = new URLSearchParams(window.location.search);
+      const cultureId = params.get('culture');
+      if (cultureId) {
+        setTimeout(() => openCulture(cultureId), 500);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      allCultures = APP_DATA.cultures;
+      renderCultures(allCultures);
+      handleURLParam();
+    });
+  </script>
+</body>
+</html>

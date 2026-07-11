@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trao đổi & Thảo luận – GDCD Toàn Cầu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .new-post-form { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:2rem; }
+    .category-pills { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .category-pill { padding:0.4rem 1rem; border-radius:var(--radius-full); font-size:0.8rem; font-weight:700; border:1px solid var(--border); background:var(--bg-card); cursor:pointer; transition:var(--transition-fast); }
+    .category-pill.selected { background:rgba(0,212,184,0.12); border-color:var(--teal); color:var(--teal); }
+    .category-pill[data-cat="question"].selected { color:var(--blue); background:rgba(59,130,246,0.12); border-color:var(--blue); }
+    .category-pill[data-cat="discuss"].selected { color:var(--rose); background:rgba(244,63,94,0.12); border-color:var(--rose); }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <nav class="navbar">
+    <a href="../index.html" class="nav-brand"><div class="brand-icon">🌏</div><span>GDCD Toàn Cầu</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="intro.html">Giới thiệu</a></li>
+      <li><a href="cultures.html">Bản đồ văn hóa</a></li>
+      <li><a href="activities.html">Hoạt động AI</a></li>
+      <li><a href="assessment.html">Kiểm tra</a></li>
+      <li><a href="study-guide.html">Ôn tập</a></li>
+      <li><a href="discussion.html" class="active">Thảo luận</a></li>
+    </ul>
+    <button class="nav-role-badge student" id="role-badge" onclick="showRoleModal()">👤 Tôi</button>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span><span>Trao đổi & Thảo luận</span></div>
+      <div class="tag mb-2">💬 Forum</div>
+      <h1>Trao đổi & <span class="gradient-text">Thảo luận</span></h1>
+      <p>Không gian để học sinh đặt câu hỏi cho giáo viên, chia sẻ suy nghĩ và cùng nhau thảo luận về sự đa dạng văn hóa.</p>
+    </div>
+
+    <section class="section">
+      <div class="grid-2" style="gap:2.5rem;align-items:start;">
+        <!-- LEFT: Forum -->
+        <div style="grid-column:1/-1;" id="forum-full-width">
+
+          <!-- NEW POST FORM -->
+          <div class="new-post-form">
+            <h3 style="font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px;">
+              <span style="width:32px;height:32px;background:var(--grad-brand);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;">✏️</span>
+              Đăng bài mới
+            </h3>
+            <div class="category-pills">
+              <span class="category-pill selected" data-cat="share" onclick="selectCat(this)">💬 Chia sẻ học tập</span>
+              <span class="category-pill" data-cat="question" onclick="selectCat(this)">❓ Hỏi Giáo viên</span>
+              <span class="category-pill" data-cat="discuss" onclick="selectCat(this)">🔥 Thảo luận</span>
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-input" id="post-title" placeholder="Tiêu đề bài viết của bạn...">
+            </div>
+            <div class="form-group">
+              <textarea class="form-textarea" id="post-content" placeholder="Nội dung... (Chia sẻ suy nghĩ, đặt câu hỏi, thảo luận về văn hóa thế giới và tôn trọng sự đa dạng nhé!)" style="min-height:100px;"></textarea>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="submitPost()">📤 Đăng bài</button>
+              <span style="font-size:0.8rem;color:var(--text-muted);">Được xem bởi: tất cả học sinh và giáo viên</span>
+            </div>
+          </div>
+
+          <!-- FILTER -->
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+            <button class="filter-btn active" onclick="filterForum('all', this)">🌍 Tất cả</button>
+            <button class="filter-btn" onclick="filterForum('question', this)">❓ Hỏi GV</button>
+            <button class="filter-btn" onclick="filterForum('share', this)">💬 Chia sẻ</button>
+            <button class="filter-btn" onclick="filterForum('discuss', this)">🔥 Thảo luận</button>
+            <button class="filter-btn" onclick="filterForum('announce', this)">📢 Thông báo</button>
+          </div>
+
+          <!-- POSTS -->
+          <div id="forum-posts"></div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR INFO -->
+      <div style="margin-top:3rem;">
+        <div class="grid-3" style="gap:1.5rem;">
+          <div class="card">
+            <h4 style="margin-bottom:0.75rem;display:flex;align-items:center;gap:8px;"><span>📏</span> Quy tắc diễn đàn</h4>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;font-size:0.85rem;color:var(--text-secondary);">
+              <li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--teal);">✓</span><span>Tôn trọng ý kiến của mọi người</span></li>
+              <li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--teal);">✓</span><span>Không kỳ thị, phân biệt dân tộc</span></li>
+              <li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--teal);">✓</span><span>Đặt câu hỏi rõ ràng, lịch sự</span></li>
+              <li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--teal);">✓</span><span>Chia sẻ trải nghiệm thực tế</span></li>
+              <li style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--rose);">✗</span><span>Không spam hay quảng cáo</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:0.75rem;display:flex;align-items:center;gap:8px;"><span>💡</span> Gợi ý chủ đề</h4>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <button class="btn btn-ghost btn-sm" style="text-align:left;justify-content:flex-start;" onclick="prefillPost('Trải nghiệm sau khi chat với AI Roleplay', 'Sau khi chat với nhân vật AI từ nền văn hóa ')">
+                🎭 Trải nghiệm AI Roleplay
+              </button>
+              <button class="btn btn-ghost btn-sm" style="text-align:left;justify-content:flex-start;" onclick="prefillPost('Tôi thấy ấn tượng với nền văn hóa', 'Sau khi khám phá Bản đồ Văn hóa, tôi ấn tượng nhất với...')">
+                🌍 Chia sẻ nền văn hóa yêu thích
+              </button>
+              <button class="btn btn-ghost btn-sm" style="text-align:left;justify-content:flex-start;" onclick="prefillPost('Câu hỏi cho thầy về chủ đề', 'Em muốn hỏi thầy về...')">
+                ❓ Đặt câu hỏi cho GV
+              </button>
+              <button class="btn btn-ghost btn-sm" style="text-align:left;justify-content:flex-start;" onclick="prefillPost('Tình huống thú vị về đa dạng văn hóa', 'Em đã gặp tình huống về sự đa dạng văn hóa: ')">
+                📖 Kể tình huống thực tế
+              </button>
+            </div>
+          </div>
+          <div class="card" style="background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(0,0,0,0));">
+            <h4 style="margin-bottom:0.75rem;display:flex;align-items:center;gap:8px;color:var(--gold);"><span>🏆</span> Top thành viên tích cực</h4>
+            <div style="display:flex;flex-direction:column;gap:0.75rem;" id="top-members">
+              <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;">
+                <span style="width:28px;height:28px;background:rgba(251,191,36,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:var(--gold);">1</span>
+                <span>Nguyễn Lan Anh</span><span class="role-badge hs" style="margin-left:auto;">HS</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;">
+                <span style="width:28px;height:28px;background:rgba(156,163,196,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#9ca3c4;">2</span>
+                <span>Trần Đức Huy</span><span class="role-badge hs" style="margin-left:auto;">HS</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;">
+                <span style="width:28px;height:28px;background:rgba(205,127,50,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#cd7f32;">3</span>
+                <span>Thầy Minh</span><span class="role-badge gv" style="margin-left:auto;">GV</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer"><p>🌏 <strong>GDCD Toàn Cầu</strong> — Forum thảo luận 💬</p></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/forum.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    const FILTER_BTNS_SELECTOR = '.filter-btn';
+    let selectedCat = 'share';
+
+    function selectCat(el) {
+      document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedCat = el.dataset.cat;
+    }
+
+    function submitPost() {
+      const title = document.getElementById('post-title').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+      if (!title) { showToast('Vui lòng nhập tiêu đề!', 'error'); return; }
+      if (!content) { showToast('Vui lòng nhập nội dung!', 'error'); return; }
+      if (!AppState.isLoggedIn()) { showToast('Hãy chọn vai trò của bạn trước!', 'error'); showRoleModal(); return; }
+      Forum.addPost(title, content, selectedCat);
+      document.getElementById('post-title').value = '';
+      document.getElementById('post-content').value = '';
+      Forum.renderPosts('forum-posts');
+      AppState.addXP(15);
+      showToast('Đã đăng bài thành công! +15 XP 🎉', 'success');
+    }
+
+    function filterForum(filter, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      Forum.renderPosts('forum-posts', filter);
+    }
+
+    function prefillPost(title, content) {
+      document.getElementById('post-title').value = title;
+      document.getElementById('post-content').value = content;
+      document.getElementById('post-title').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      Forum.renderPosts('forum-posts');
+    });
+  </script>
+</body>
+</html>
